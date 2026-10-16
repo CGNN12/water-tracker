@@ -51,7 +51,7 @@ export function UndoPill({
 
 const STROKE = 3;
 
-// Kalan süre: kapsülün alt kıvrımını izler; sol uç sabit, sağdan sola kısalır.
+// Kalan süre: kapsülün tabanında; sol uç sabit, sağ alttan sol alta kısalır.
 function ProgressEdge({ duration }: { duration: number }) {
 	const ref = useRef<HTMLSpanElement>(null);
 	const [size, setSize] = useState<{ w: number; h: number } | null>(null);
@@ -67,13 +67,11 @@ function ProgressEdge({ duration }: { duration: number }) {
 		return () => observer.disconnect();
 	}, []);
 
+	// Yalnızca düz taban: kıvrımların başladığı noktalar arasında.
 	let d = "";
 	if (size) {
-		const half = STROKE / 2;
-		const r = size.h / 2 - half;
-		const cy = size.h / 2;
-		const bottom = size.h - half;
-		d = `M${half} ${cy} A${r} ${r} 0 0 0 ${half + r} ${bottom} H${size.w - half - r} A${r} ${r} 0 0 0 ${size.w - half} ${cy}`;
+		const bottom = size.h - STROKE / 2;
+		d = `M${size.h / 2} ${bottom} H${size.w - size.h / 2}`;
 	}
 
 	return (
