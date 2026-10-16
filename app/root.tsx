@@ -7,7 +7,10 @@ export function Layout({ children }: { children: ReactNode }) {
 		<html lang="tr">
 			<head>
 				<meta charSet="utf-8" />
-				<meta name="viewport" content="width=device-width, initial-scale=1" />
+				<meta
+					name="viewport"
+					content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
+				/>
 				<meta name="theme-color" content="#f5f9fc" />
 				<Meta />
 				<Links />
