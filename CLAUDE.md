@@ -4,7 +4,7 @@ Kişisel kullanım için basit, sade bir su takip uygulaması. Tek kullanıcı, 
 
 ## Stack
 
-- **Paket yöneticisi:** pnpm
+- **Paket yöneticisi:** npm
 - **Build:** Vite
 - **Dil:** TypeScript
 - **UI:** React + React Router (framework mode, SPA, `ssr: false`)

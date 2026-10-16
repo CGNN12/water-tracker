@@ -1,13 +1,13 @@
 # Faz 1 — Kurulum ve deploy
 
-**Durum:** Bekliyor
+**Durum:** Tamamlandı
 **Branch:** `faz-01-kurulum-ve-deploy`
 
 ## Amaç
 Boş ama çalışan bir uygulamayı Cloudflare'e deploy edilmiş halde ayağa kaldırmak.
 
 ## Kapsam
-- pnpm + Vite + TypeScript
+- npm + Vite + TypeScript
 - React Router (framework mode, SPA, `ssr: false`)
 - Tailwind v4 + HeroUI v3
 - Motion, lucide-react
@@ -19,6 +19,6 @@ Boş ama çalışan bir uygulamayı Cloudflare'e deploy edilmiş halde ayağa ka
 - Tasarım, sayfalar, veri, PWA
 
 ## Bitti kriterleri
-- `pnpm dev` ve `pnpm build` çalışıyor.
+- `npm run dev` ve `npm run build` çalışıyor.
 - Uygulama Cloudflare URL'inde açılıyor.
 - Main'e merge sonrası otomatik deploy çalışıyor.

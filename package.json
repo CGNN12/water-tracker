@@ -1,0 +1,37 @@
+{
+	"name": "water-tracker",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "react-router dev",
+		"build": "react-router build",
+		"preview": "vite preview",
+		"typecheck": "react-router typegen && tsc",
+		"lint": "biome check .",
+		"format": "biome check --write .",
+		"deploy": "npm run build && wrangler deploy"
+	},
+	"dependencies": {
+		"@heroui/react": "^3.2.6",
+		"@heroui/styles": "^3.2.6",
+		"@react-router/node": "^8.4.0",
+		"lucide-react": "^1.58.0",
+		"motion": "^14.3.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"react-router": "^8.4.0",
+		"isbot": "^5"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.5.15",
+		"@react-router/dev": "^8.4.0",
+		"@tailwindcss/vite": "^4.3.3",
+		"@types/node": "^26.6.5",
+		"@types/react": "^19.3.0",
+		"@types/react-dom": "^19.3.0",
+		"tailwindcss": "^4.3.3",
+		"typescript": "^7.0.2",
+		"vite": "^8.3.4",
+		"wrangler": "^4.151.1"
+	}
+}
