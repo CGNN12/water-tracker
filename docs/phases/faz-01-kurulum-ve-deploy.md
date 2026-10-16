@@ -1,6 +1,6 @@
 # Faz 1 — Kurulum ve deploy
 
-**Durum:** Bekliyor
+**Durum:** Tamamlandı
 **Branch:** `faz-01-kurulum-ve-deploy`
 
 ## Amaç
