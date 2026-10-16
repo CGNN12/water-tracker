@@ -24,7 +24,6 @@ export function BottomNav() {
 						<NavLink to={to} end aria-label={label}>
 							{({ isActive }) => (
 								<motion.span
-									layout
 									transition={spring}
 									whileTap={{ scale: 0.9 }}
 									className={`relative flex h-12 items-center rounded-full px-4 transition-colors ${
