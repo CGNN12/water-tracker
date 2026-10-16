@@ -84,6 +84,7 @@ function ProgressEdge({ duration }: { duration: number }) {
 		>
 			{size && (
 				<svg
+					aria-hidden
 					className="absolute inset-0 overflow-visible"
 					width={size.w}
 					height={size.h}
