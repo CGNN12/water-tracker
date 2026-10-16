@@ -1,6 +1,6 @@
 # Faz 2 — Tasarım temeli ve iskelet
 
-**Durum:** Bekliyor
+**Durum:** Tamamlandı
 **Branch:** `faz-02-tasarim-temeli`
 
 ## Amaç

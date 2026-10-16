@@ -1,10 +1,9 @@
-import { Button } from "@heroui/react";
+import { PageHeader } from "../components/page-header";
+
+export function meta() {
+	return [{ title: "Su Ekle · Su" }];
+}
 
 export default function Home() {
-	return (
-		<main className="flex min-h-dvh flex-col items-center justify-center gap-6">
-			<h1 className="text-4xl font-semibold">Su</h1>
-			<Button>Merhaba</Button>
-		</main>
-	);
+	return <PageHeader title="Su Ekle" />;
 }
