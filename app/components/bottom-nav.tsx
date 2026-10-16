@@ -27,7 +27,7 @@ export function BottomNav() {
 									layout
 									transition={spring}
 									whileTap={{ scale: 0.9 }}
-									className={`relative flex h-12 items-center gap-2 rounded-full px-4 transition-colors ${
+									className={`relative flex h-12 items-center rounded-full px-4 transition-colors ${
 										isActive ? "text-accent-foreground" : "text-muted"
 									}`}
 								>
@@ -48,7 +48,7 @@ export function BottomNav() {
 												exit={{ width: 0, opacity: 0 }}
 												transition={spring}
 											>
-												{label}
+												<span className="block pl-2">{label}</span>
 											</motion.span>
 										)}
 									</AnimatePresence>
