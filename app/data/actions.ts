@@ -20,6 +20,10 @@ export async function deleteEntry(id: number) {
 	await db.entries.delete(id);
 }
 
+export async function deleteDay(day: string) {
+	await db.entries.where("day").equals(day).delete();
+}
+
 // Bugünden itibaren geçerli olur; önceki günlerin hedefi değişmez.
 export async function setDailyGoal(goal: number) {
 	assertAmount(goal);

@@ -22,6 +22,9 @@
 		--accent-foreground: #ffffff;
 		--focus: var(--accent);
 
+		--danger: #f2546b;
+		--danger-foreground: #ffffff;
+
 		--border: #dce8f2;
 		--separator: #e6eff6;
 
