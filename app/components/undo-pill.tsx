@@ -10,9 +10,11 @@ export interface UndoTarget {
 // Navigasyonun hemen üstünde yüzer.
 export function UndoPill({
 	target,
+	duration,
 	onUndo,
 }: {
 	target: UndoTarget | null;
+	duration: number;
 	onUndo: () => void;
 }) {
 	return createPortal(
@@ -21,7 +23,7 @@ export function UndoPill({
 				{target && (
 					<motion.div
 						key={target.id}
-						className="pointer-events-auto flex items-center gap-1 rounded-full bg-surface py-1.5 pr-1.5 pl-5 text-sm font-medium text-foreground shadow-overlay"
+						className="pointer-events-auto relative flex items-center gap-1 rounded-full bg-surface py-1.5 pr-1.5 pl-5 text-sm font-medium text-foreground shadow-overlay"
 						initial={{ opacity: 0, y: 16, scale: 0.9 }}
 						animate={{ opacity: 1, y: 0, scale: 1 }}
 						exit={{ opacity: 0, y: 10, scale: 0.9 }}
@@ -37,6 +39,14 @@ export function UndoPill({
 							<Undo2 className="size-4" strokeWidth={2.4} />
 							Geri al
 						</motion.button>
+						{/* Kalan süre: sol uç sabit, sağ uç sola doğru kısalır. */}
+						<motion.span
+							aria-hidden
+							className="absolute bottom-1 left-5 h-0.5 rounded-full bg-accent"
+							initial={{ width: "calc(100% - 2.5rem)" }}
+							animate={{ width: "0%" }}
+							transition={{ duration: duration / 1000, ease: "linear" }}
+						/>
 					</motion.div>
 				)}
 			</AnimatePresence>

@@ -80,7 +80,7 @@ export default function Home() {
 					add(ml);
 				}}
 			/>
-			<UndoPill target={undo} onUndo={undoLast} />
+			<UndoPill target={undo} duration={UNDO_MS} onUndo={undoLast} />
 		</>
 	);
 }
