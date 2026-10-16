@@ -1,5 +1,6 @@
 import { Undo2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 export interface UndoTarget {
@@ -39,18 +40,66 @@ export function UndoPill({
 							<Undo2 className="size-4" strokeWidth={2.4} />
 							Geri al
 						</motion.button>
-						{/* Kalan süre: sol uç sabit, sağ uç sola doğru kısalır. */}
-						<motion.span
-							aria-hidden
-							className="absolute bottom-0.5 left-5 h-[3px] rounded-full bg-accent"
-							initial={{ width: "calc(100% - 2.5rem)" }}
-							animate={{ width: "0%" }}
-							transition={{ duration: duration / 1000, ease: "linear" }}
-						/>
+						<ProgressEdge duration={duration} />
 					</motion.div>
 				)}
 			</AnimatePresence>
 		</div>,
 		document.body,
+	);
+}
+
+const STROKE = 3;
+
+// Kalan süre: kapsülün alt kıvrımını izler; sol uç sabit, sağdan sola kısalır.
+function ProgressEdge({ duration }: { duration: number }) {
+	const ref = useRef<HTMLSpanElement>(null);
+	const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+
+	// offset* ölçüsü giriş animasyonundaki ölçekten etkilenmez.
+	useLayoutEffect(() => {
+		const el = ref.current;
+		if (!el) return;
+		const measure = () => setSize({ w: el.offsetWidth, h: el.offsetHeight });
+		measure();
+		const observer = new ResizeObserver(measure);
+		observer.observe(el);
+		return () => observer.disconnect();
+	}, []);
+
+	let d = "";
+	if (size) {
+		const half = STROKE / 2;
+		const r = size.h / 2 - half;
+		const cy = size.h / 2;
+		const bottom = size.h - half;
+		d = `M${half} ${cy} A${r} ${r} 0 0 0 ${half + r} ${bottom} H${size.w - half - r} A${r} ${r} 0 0 0 ${size.w - half} ${cy}`;
+	}
+
+	return (
+		<span
+			ref={ref}
+			aria-hidden
+			className="pointer-events-none absolute inset-0"
+		>
+			{size && (
+				<svg
+					className="absolute inset-0 overflow-visible"
+					width={size.w}
+					height={size.h}
+				>
+					<motion.path
+						d={d}
+						fill="none"
+						stroke="var(--accent)"
+						strokeWidth={STROKE}
+						strokeLinecap="round"
+						initial={{ pathLength: 1 }}
+						animate={{ pathLength: 0 }}
+						transition={{ duration: duration / 1000, ease: "linear" }}
+					/>
+				</svg>
+			)}
+		</span>
 	);
 }
