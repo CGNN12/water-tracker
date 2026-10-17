@@ -49,3 +49,15 @@
 		-webkit-tap-highlight-color: transparent;
 	}
 }
+
+/* Buzlu cam: suyun üstünde de açık zeminde de okunan yarı saydam kapsül.
+   Kenar çizgisi outline: yerleşimi etkilemez. */
+@layer utilities {
+	.glass {
+		background-color: rgb(255 255 255 / 0.62);
+		-webkit-backdrop-filter: blur(18px) saturate(160%);
+		backdrop-filter: blur(18px) saturate(160%);
+		outline: 1px solid rgb(255 255 255 / 0.7);
+		outline-offset: -1px;
+	}
+}

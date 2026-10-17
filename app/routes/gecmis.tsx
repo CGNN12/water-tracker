@@ -4,7 +4,6 @@ import { useCallback, useState } from "react";
 import { ConfirmSheet } from "../components/confirm-sheet";
 import { DayCard } from "../components/day-card";
 import { formatTime } from "../components/entry-row";
-import { PageHeader } from "../components/page-header";
 import { deleteDay, deleteEntry } from "../data/actions";
 import type { Entry } from "../data/db";
 import { useHistory, useTodayKey } from "../data/hooks";
@@ -51,7 +50,6 @@ export default function Gecmis() {
 
 	return (
 		<>
-			<PageHeader title="Geçmiş" />
 			{history &&
 				(history.length === 0 ? (
 					<motion.div
@@ -66,7 +64,7 @@ export default function Gecmis() {
 						<p className="text-base font-medium">Henüz kayıt yok</p>
 					</motion.div>
 				) : (
-					<ul className="mt-6">
+					<ul>
 						<AnimatePresence>
 							{history.map((summary, index) => (
 								<DayCard

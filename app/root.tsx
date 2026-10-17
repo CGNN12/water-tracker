@@ -3,6 +3,7 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import "./app.css";
 import { SplashWave } from "./components/splash-wave";
 import { UpdatePill } from "./components/update-pill";
+import { WaterBackground, WaterProvider } from "./components/water";
 
 export function Layout({ children }: { children: ReactNode }) {
 	return (
@@ -31,10 +32,11 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export default function App() {
 	return (
-		<>
+		<WaterProvider>
+			<WaterBackground />
 			<Outlet />
 			<UpdatePill />
 			<SplashWave />
-		</>
+		</WaterProvider>
 	);
 }

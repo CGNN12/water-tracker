@@ -30,7 +30,7 @@ export function BottomNav() {
 	return (
 		<nav className="fixed inset-x-0 bottom-[max(env(safe-area-inset-bottom),1.25rem)] z-50 flex justify-center px-5">
 			<motion.ul
-				className="relative flex items-center rounded-full bg-surface shadow-overlay"
+				className="relative flex items-center rounded-full glass shadow-overlay"
 				style={{ width: BAR, gap: GAP, padding: PADDING }}
 				initial={{ y: 24, opacity: 0 }}
 				animate={{ y: 0, opacity: 1 }}

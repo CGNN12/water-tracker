@@ -5,7 +5,6 @@ import { useBlocker } from "react-router";
 import { AmountSheet } from "../components/amount-sheet";
 import { AnimatedNumber } from "../components/animated-number";
 import { ConfirmSheet } from "../components/confirm-sheet";
-import { PageHeader } from "../components/page-header";
 import { SavePill } from "../components/save-pill";
 import { setDailyGoal, setQuickAmounts } from "../data/actions";
 import { MAX_QUICK_AMOUNTS, MIN_QUICK_AMOUNTS } from "../data/db";
@@ -102,9 +101,8 @@ export default function Ayarlar() {
 
 	return (
 		<>
-			<PageHeader title="Ayarlar" />
 			{settings && (
-				<div className="mt-6 flex flex-col gap-4">
+				<div className="flex flex-col gap-4">
 					<motion.section
 						className="rounded-[1.75rem] bg-surface p-5 shadow-surface"
 						initial={{ opacity: 0, y: 16 }}
