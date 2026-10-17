@@ -28,7 +28,8 @@ const ease = { duration: 0.35, ease: [0.32, 0.72, 0, 1] } as const;
 export function BottomNav() {
 	const { pathname } = useLocation();
 	const activeIndex = items.findIndex((item) => item.to === pathname);
-	// Su menünün arkasındayken tüm ikonlar beyaz; açık zeminde seçili olmayanlar gri.
+	// Su menünün arkasındayken menü saydam ve beyaz çerçeveli, seçili sekme beyaz
+	// kapsülde mavi; açık zeminde buzlu cam, seçili sekme mavi kapsülde beyaz.
 	const bar = useRef<HTMLUListElement>(null);
 	const submerged = useSubmerged(bar);
 
@@ -36,7 +37,11 @@ export function BottomNav() {
 		<nav className="fixed inset-x-0 bottom-[max(env(safe-area-inset-bottom),1.25rem)] z-50 flex justify-center px-5">
 			<motion.ul
 				ref={bar}
-				className="relative flex items-center rounded-full glass shadow-overlay"
+				className={`relative flex items-center rounded-full transition-[background-color,box-shadow,outline-color] duration-300 ${
+					submerged
+						? "bg-transparent outline-[1.5px] outline-white/80 outline-solid -outline-offset-[1.5px]"
+						: "glass shadow-overlay"
+				}`}
 				style={{ width: BAR, gap: GAP, padding: PADDING }}
 				initial={{ y: 24, opacity: 0 }}
 				animate={{ y: 0, opacity: 1 }}
@@ -45,7 +50,9 @@ export function BottomNav() {
 				{activeIndex >= 0 && (
 					<motion.span
 						aria-hidden
-						className="absolute h-12 rounded-full bg-accent"
+						className={`absolute h-12 rounded-full transition-colors duration-300 ${
+							submerged ? "bg-white" : "bg-accent"
+						}`}
 						style={{ width: ACTIVE_TAB, top: PADDING, left: PADDING }}
 						initial={false}
 						animate={{ x: activeIndex * (TAB + GAP) }}
@@ -67,7 +74,13 @@ export function BottomNav() {
 								end
 								aria-label={label}
 								className={`flex h-12 items-center justify-center overflow-hidden rounded-full transition-colors duration-300 ${
-									isActive || submerged ? "text-white" : "text-muted"
+									isActive
+										? submerged
+											? "text-accent"
+											: "text-white"
+										: submerged
+											? "text-white"
+											: "text-muted"
 								}`}
 							>
 								<motion.span
