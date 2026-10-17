@@ -75,8 +75,6 @@ export function AmountSheet({
 						</p>
 						<label className="mt-5 flex h-16 items-center justify-center gap-2 rounded-full bg-surface-secondary px-6">
 							<input
-								// biome-ignore lint/a11y/noAutofocus: panel yalnızca giriş için açılıyor
-								autoFocus
 								inputMode="numeric"
 								pattern="[0-9]*"
 								placeholder="0"
