@@ -1,7 +1,7 @@
 # Faz 8 — Son cila ve cihaz testi
 
 **Durum:** Devam ediyor
-**Branch:** `faz-08-son-cila` (alt fazlar: `faz-08a-odak`, `faz-08b-tam-ekran-su`, `faz-08c-kapsul-metni`)
+**Branch:** `faz-08-son-cila` (alt fazlar: `faz-08a-odak`, `faz-08b-tam-ekran-su`, `faz-08c-kapsul-metni`, `faz-08e-kaydet-kapsulu`)
 
 ## Amaç
 Gerçek cihazda kullanıp son düzeltmeleri yapmak.
@@ -48,3 +48,8 @@ Uygulama notları:
 **Durum:** Tamamlandı
 - Hızlı ekleme ve "Özel" kapsülleri suyun altındayken saydamdır: buzlu cam dolgusu ve gölgesi kalkar, yalnızca beyaz çerçeve (1,5 px, %80) kalır; metin ve ikon beyazdır. Su altında değilken eski görünümdedir (buzlu cam, miktarlar koyu, "Özel" mavi, ikonlar mavi). Her kapsül ayrı ölçülür, geçiş 0,3 sn.
 - Alt menü de su arkasındayken saydamdır: buzlu cam ve gölge kalkar, aynı beyaz çerçeve kalır; ikonlar beyaz, seçili sekme beyaz kapsülde mavi ikon ve metinle. Su arkasında değilken eski görünüm (buzlu cam, mavi seçili kapsül, gri ikonlar).
+
+### 8e — Kaydet kapsülü su altında (`faz-08e-kaydet-kapsulu`)
+**Durum:** Tamamlandı
+- Ayarlar'daki Kaydet kapsülü suyun altındayken beyazdır: "Kaydet" mavi, "Kaydedildi" yeşil ikon ve metinle. Su altında değilken eski görünüm (mavi "Kaydet", buzlu camda yeşil "Kaydedildi"). Kapsül yokken de ölçülebilsin diye her zaman duran kap ölçülür.
+- Not: 8d olarak denenen "seçili sekme içi boş, beyaz çerçeveli" menü görünümü beğenilmedi, uygulanmadı.
