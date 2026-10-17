@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import "./app.css";
+import { SplashWave } from "./components/splash-wave";
+import { UpdatePill } from "./components/update-pill";
 
 export function Layout({ children }: { children: ReactNode }) {
 	return (
@@ -12,6 +14,9 @@ export function Layout({ children }: { children: ReactNode }) {
 					content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
 				/>
 				<meta name="theme-color" content="#f5f9fc" />
+				<link rel="manifest" href="/manifest.webmanifest" />
+				<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+				<link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
 				<Meta />
 				<Links />
 			</head>
@@ -25,5 +30,11 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-	return <Outlet />;
+	return (
+		<>
+			<Outlet />
+			<UpdatePill />
+			<SplashWave />
+		</>
+	);
 }
