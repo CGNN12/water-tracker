@@ -1,7 +1,7 @@
 # Faz 8 — Son cila ve cihaz testi
 
 **Durum:** Devam ediyor
-**Branch:** `faz-08-son-cila` (alt fazlar: `faz-08a-odak`, `faz-08b-tam-ekran-su`)
+**Branch:** `faz-08-son-cila` (alt fazlar: `faz-08a-odak`, `faz-08b-tam-ekran-su`, `faz-08c-kapsul-metni`)
 
 ## Amaç
 Gerçek cihazda kullanıp son düzeltmeleri yapmak.
@@ -21,7 +21,7 @@ Gerçek cihazda kullanıp son düzeltmeleri yapmak.
 - Özel miktar paneli ve Ayarlar'daki miktar paneli artık odaklı açılmıyor; klavye alana dokununca açılır.
 
 ### 8b — Tam ekran su tasarımı (`faz-08b-tam-ekran-su`)
-**Durum:** Tamamlandı (cihaz testi bekleniyor)
+**Durum:** Tamamlandı
 
 Faz 4'teki dairesel gösterge kararlarının yerini alır.
 
@@ -42,3 +42,8 @@ Uygulama notları:
 - `app/components/water-hero.tsx`: sayı ve "Kalan"; beyaz kopya ön dalgayla aynı döşemeden CSS maskesiyle kesilir.
 - Açılış animasyonu (`splash-wave.tsx`) aynı `WaveLayer`'ı kullanır; bugünkü seviyeye çekildikten sonra solar.
 - `water-gauge.tsx` ve `page-header.tsx` kaldırıldı. Buzlu cam için `app.css`'e `.glass` eklendi.
+- Cihaz testi sonrası ek: su menünün arkasındayken tüm menü ikonları beyaz, su yokken seçili olmayanlar gri (`useSubmerged`). Açılışta su bugünkü seviyeye yavaşlayarak oturur, solma çekilmeyle üst üste başlar; açılışta arka dalga da var.
+
+### 8c — Su altındaki kapsül metinleri beyaz (`faz-08c-kapsul-metni`)
+**Durum:** Tamamlandı
+- Hızlı ekleme ve "Özel" kapsüllerinin metni, kapsül suyun altındayken beyaz olur; değilse eski rengindedir (miktarlar koyu, "Özel" mavi). İkonlar mavi kalır. Her kapsül ayrı ölçülür.
