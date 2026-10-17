@@ -7,7 +7,7 @@ export default function Layout() {
 	const outlet = useOutlet();
 
 	return (
-		<div className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[max(env(safe-area-inset-top),1.5rem)] pb-32">
+		<div className="relative z-10 mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-[max(env(safe-area-inset-top),1.5rem)] pb-32">
 			<AnimatePresence mode="wait" initial={false}>
 				<motion.main
 					key={location.pathname}

@@ -21,7 +21,7 @@ Gerçek cihazda kullanıp son düzeltmeleri yapmak.
 - Özel miktar paneli ve Ayarlar'daki miktar paneli artık odaklı açılmıyor; klavye alana dokununca açılır.
 
 ### 8b — Tam ekran su tasarımı (`faz-08b-tam-ekran-su`)
-**Durum:** Bekliyor
+**Durum:** Tamamlandı (cihaz testi bekleniyor)
 
 Faz 4'teki dairesel gösterge kararlarının yerini alır.
 
@@ -36,3 +36,9 @@ Faz 4'teki dairesel gösterge kararlarının yerini alır.
 - Geçmiş ve Ayarlar: su arkada bugünkü seviyede; kartlar düz beyaz, suyun üstünde yüzer.
 - CLAUDE.md: su arka planı "ekran çerçevesine temas etmez" kuralının tek istisnası.
 - Durum çubuğu rengi (#F5F9FC) değişmez. Yeni paket yok.
+
+Uygulama notları:
+- `app/components/water.tsx`: `WaterProvider` (bugünkü seviye ve dalga fazları), `WaveLayer`, `WaterBackground`. Dalga fazı saatten türetilir; açılış animasyonu, arka plan ve yazı maskesi aynı dalgayı eş zamanlı çizer.
+- `app/components/water-hero.tsx`: sayı ve "Kalan"; beyaz kopya ön dalgayla aynı döşemeden CSS maskesiyle kesilir.
+- Açılış animasyonu (`splash-wave.tsx`) aynı `WaveLayer`'ı kullanır; bugünkü seviyeye çekildikten sonra solar.
+- `water-gauge.tsx` ve `page-header.tsx` kaldırıldı. Buzlu cam için `app.css`'e `.glass` eklendi.

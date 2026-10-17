@@ -25,7 +25,7 @@ Stack dışına paket eklemeden önce kullanıcıya sor.
 - Ferahlık — bol boşluk, sakin renkler
 - Yüzen kapsüller — yuvarlak hatlı, hafif gölgeli, havada duran öğeler
 - Bol animasyon — geçişler, eklemeler, sayaçlar, dokunuş geri bildirimleri
-- Hiçbir bileşen ekran çerçevesine temas etmez; havada durma hissi korunur
+- Hiçbir bileşen ekran çerçevesine temas etmez; havada durma hissi korunur. Tek istisna: tüm sayfaların arkasındaki tam ekran su arka planı
 
 İstenmeyenler:
 - Kaotik görünüm

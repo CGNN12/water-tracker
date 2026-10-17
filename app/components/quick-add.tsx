@@ -2,7 +2,7 @@ import { Droplet, Plus } from "lucide-react";
 import { motion } from "motion/react";
 
 const capsule =
-	"flex h-14 items-center justify-center gap-2 rounded-full bg-surface px-5 text-base font-semibold shadow-surface";
+	"flex h-14 items-center justify-center gap-2 rounded-full glass px-5 text-base font-semibold shadow-surface";
 
 export function QuickAdd({
 	amounts,

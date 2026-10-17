@@ -23,13 +23,15 @@ export function SavePill({
 						type="button"
 						layout
 						disabled={saved}
-						className="pointer-events-auto flex h-12 items-center gap-2 overflow-hidden rounded-full px-6 text-sm font-semibold shadow-overlay"
+						className="pointer-events-auto flex h-12 items-center gap-2 overflow-hidden rounded-full px-6 text-sm font-semibold shadow-overlay backdrop-blur-[18px] backdrop-saturate-[1.6]"
 						initial={{ opacity: 0, y: 16, scale: 0.9 }}
 						animate={{
 							opacity: 1,
 							y: 0,
 							scale: 1,
-							backgroundColor: saved ? "var(--surface)" : "var(--accent)",
+							backgroundColor: saved
+								? "rgb(255 255 255 / 0.62)"
+								: "var(--accent)",
 							color: saved ? "#20a585" : "var(--accent-foreground)",
 						}}
 						exit={{ opacity: 0, y: 10, scale: 0.9 }}

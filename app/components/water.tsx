@@ -1,0 +1,180 @@
+import {
+	type MotionValue,
+	motion,
+	useAnimationFrame,
+	useMotionValue,
+	useSpring,
+	useTransform,
+} from "motion/react";
+import {
+	createContext,
+	type ReactNode,
+	type RefObject,
+	useContext,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
+import { useToday } from "../data/hooks";
+
+// Dalga döşemesi: WAVE genişliğinde bir dalga, ortalama çizgi CREST'in tam ortasında.
+export const WAVE = 160;
+export const CREST = 24;
+const HALF = CREST / 2;
+// Gövde katmanının döşemedeki başlangıcı: dalga çukurlarının (y=18) altında.
+export const BODY = CREST - 4;
+
+export const FRONT = "#3b9eff";
+export const BACK = "#9fd0ff";
+// Arka dalga öndekinden biraz yukarıda durur.
+export const BACK_RISE = 9;
+
+// Son satır saydam: tekrarlanan döşemenin alt kenarı üst kenara sızıp çizgi
+// bırakmasın. O satırı gövde katmanı kapatır.
+export const crestImage = (color: string) =>
+	`url("data:image/svg+xml,${encodeURIComponent(
+		`<svg xmlns="http://www.w3.org/2000/svg" width="${WAVE}" height="${CREST}"><path d="M0 ${HALF} Q${WAVE / 4} 0 ${WAVE / 2} ${HALF} T${WAVE} ${HALF} V${CREST - 1} H0 Z" fill="${color}"/></svg>`,
+	)}")`;
+
+// Su yüzeyinin (ortalama çizgi) ekranın üstünden uzaklığı: 0'da iki dalga da
+// ekranın altında gizli, 1'de çukurlar bile ekranın üstünde. index.html
+// derleme sırasında üretildiği için window yerine CSS birimleri.
+export const surfaceAt = (level: number) =>
+	`calc(${1 - level} * (100dvh + ${CREST + BACK_RISE}px) - ${HALF}px)`;
+
+interface Water {
+	// Bugünkü toplam / hedef, en fazla 1; yüklenene kadar undefined.
+	fraction: number | undefined;
+	level: MotionValue<number>;
+	surface: MotionValue<string>;
+	front: MotionValue<number>;
+	back: MotionValue<number>;
+}
+
+const WaterContext = createContext<Water | null>(null);
+
+export function useWater() {
+	const water = useContext(WaterContext);
+	if (!water) throw new Error("WaterProvider eksik");
+	return water;
+}
+
+export function WaterProvider({ children }: { children: ReactNode }) {
+	const today = useToday();
+	const fraction = today ? Math.min(today.total / today.goal, 1) : undefined;
+
+	const level = useSpring(0, { stiffness: 45, damping: 14 });
+	const surface = useTransform(level, surfaceAt);
+	const loaded = useRef(false);
+
+	useEffect(() => {
+		if (fraction === undefined) return;
+		// İlk değer açılış animasyonunun altında: yaylanmadan yerine oturur.
+		if (loaded.current) level.set(fraction);
+		else level.jump(fraction);
+		loaded.current = true;
+	}, [level, fraction]);
+
+	// Fazlar saatten türetilir: aynı dalgayı çizen her katman eş kayar.
+	const front = useMotionValue(0);
+	const back = useMotionValue(0);
+	useAnimationFrame(() => {
+		const now = performance.now();
+		front.set(((now / 3000) * WAVE) % WAVE);
+		back.set(WAVE - (((now / 4500) * WAVE) % WAVE));
+	});
+
+	return (
+		<WaterContext.Provider value={{ fraction, level, surface, front, back }}>
+			{children}
+		</WaterContext.Provider>
+	);
+}
+
+// Elemanın dikey ortası ön dalganın yüzeyinin altında mı.
+export function useSubmerged(ref: RefObject<HTMLElement | null>) {
+	const { level } = useWater();
+	const [submerged, setSubmerged] = useState(false);
+
+	useEffect(() => {
+		const check = () => {
+			const el = ref.current;
+			if (!el) return;
+			const rect = el.getBoundingClientRect();
+			const surface =
+				(1 - level.get()) * (window.innerHeight + CREST + BACK_RISE) - HALF;
+			setSubmerged(rect.top + rect.height / 2 > surface);
+		};
+		check();
+		const unsubscribe = level.on("change", check);
+		window.addEventListener("resize", check);
+		return () => {
+			unsubscribe();
+			window.removeEventListener("resize", check);
+		};
+	}, [ref, level]);
+
+	return submerged;
+}
+
+// Yüzeyi `surface`ta duran, dalgası `phase` kadar kaymış tek su katmanı.
+export function WaveLayer({
+	surface,
+	phase,
+	color,
+	children,
+}: {
+	surface: MotionValue<string>;
+	phase: MotionValue<number>;
+	color: string;
+	children?: ReactNode;
+}) {
+	const y = useTransform(surface, (s) => `calc(${s} - ${HALF}px)`);
+	// Gövde aynı elemanda ve döşemeyle bindiriyor: arada ek yeri kalmaz.
+	const backgroundPosition = useTransform(
+		phase,
+		(p) => `${-p}px 0, 0 ${BODY}px`,
+	);
+
+	return (
+		<motion.div
+			className="absolute inset-x-0 top-0"
+			style={{
+				y,
+				height: `calc(100dvh + ${CREST * 2}px)`,
+				backgroundImage: `${crestImage(color)}, linear-gradient(${color}, ${color})`,
+				backgroundSize: `${WAVE}px ${CREST}px, 100% 100%`,
+				backgroundRepeat: "repeat-x, no-repeat",
+				backgroundPosition,
+			}}
+		>
+			{children && (
+				<div
+					className="absolute inset-x-0 bottom-0 overflow-hidden"
+					style={{ top: CREST }}
+				>
+					{children}
+				</div>
+			)}
+		</motion.div>
+	);
+}
+
+// Tüm sayfaların arkasındaki su; bugünkü seviyede durur.
+export function WaterBackground() {
+	const { surface, front, back } = useWater();
+	const backSurface = useTransform(
+		surface,
+		(s) => `calc(${s} - ${BACK_RISE}px)`,
+	);
+
+	return (
+		<div
+			aria-hidden
+			className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+		>
+			<WaveLayer surface={backSurface} phase={back} color={BACK} />
+			<WaveLayer surface={surface} phase={front} color={FRONT} />
+		</div>
+	);
+}
