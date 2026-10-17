@@ -46,4 +46,4 @@ Uygulama notları:
 
 ### 8c — Su altındaki kapsül metinleri beyaz (`faz-08c-kapsul-metni`)
 **Durum:** Tamamlandı
-- Hızlı ekleme ve "Özel" kapsüllerinin metni, kapsül suyun altındayken beyaz olur; değilse eski rengindedir (miktarlar koyu, "Özel" mavi). İkonlar mavi kalır. Her kapsül ayrı ölçülür.
+- Hızlı ekleme ve "Özel" kapsülleri suyun altındayken saydamdır: buzlu cam dolgusu ve gölgesi kalkar, yalnızca beyaz çerçeve (1,5 px, %80) kalır; metin ve ikon beyazdır. Su altında değilken eski görünümdedir (buzlu cam, miktarlar koyu, "Özel" mavi, ikonlar mavi). Her kapsül ayrı ölçülür, geçiş 0,3 sn.
