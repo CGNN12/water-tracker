@@ -44,6 +44,7 @@ Uygulama notları:
 - `water-gauge.tsx` ve `page-header.tsx` kaldırıldı. Buzlu cam için `app.css`'e `.glass` eklendi.
 - Cihaz testi sonrası ek: su menünün arkasındayken tüm menü ikonları beyaz, su yokken seçili olmayanlar gri (`useSubmerged`). Açılışta su bugünkü seviyeye yavaşlayarak oturur, solma çekilmeyle üst üste başlar; açılışta arka dalga da var.
 
-### 8c — Su altındaki kapsül metinleri beyaz (`faz-08c-kapsul-metni`)
+### 8c — Su altındaki kapsüller ve menü saydam (`faz-08c-kapsul-metni`)
 **Durum:** Tamamlandı
 - Hızlı ekleme ve "Özel" kapsülleri suyun altındayken saydamdır: buzlu cam dolgusu ve gölgesi kalkar, yalnızca beyaz çerçeve (1,5 px, %80) kalır; metin ve ikon beyazdır. Su altında değilken eski görünümdedir (buzlu cam, miktarlar koyu, "Özel" mavi, ikonlar mavi). Her kapsül ayrı ölçülür, geçiş 0,3 sn.
+- Alt menü de su arkasındayken saydamdır: buzlu cam ve gölge kalkar, aynı beyaz çerçeve kalır; ikonlar beyaz, seçili sekme beyaz kapsülde mavi ikon ve metinle. Su arkasında değilken eski görünüm (buzlu cam, mavi seçili kapsül, gri ikonlar).
