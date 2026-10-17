@@ -1,7 +1,7 @@
 # Faz 8 — Son cila ve cihaz testi
 
-**Durum:** Bekliyor
-**Branch:** `faz-08-son-cila`
+**Durum:** Devam ediyor
+**Branch:** `faz-08-son-cila` (alt fazlar: `faz-08a-odak`, `faz-08b-tam-ekran-su`)
 
 ## Amaç
 Gerçek cihazda kullanıp son düzeltmeleri yapmak.
@@ -13,3 +13,26 @@ Gerçek cihazda kullanıp son düzeltmeleri yapmak.
 
 ## Bitti kriterleri
 - Kullanıcı uygulamayı günlük kullanıma hazır buluyor.
+
+## Alt fazlar
+
+### 8a — Panellerin odakla açılmaması (`faz-08a-odak`)
+**Durum:** Tamamlandı
+- Özel miktar paneli ve Ayarlar'daki miktar paneli artık odaklı açılmıyor; klavye alana dokununca açılır.
+
+### 8b — Tam ekran su tasarımı (`faz-08b-tam-ekran-su`)
+**Durum:** Bekliyor
+
+Faz 4'teki dairesel gösterge kararlarının yerini alır.
+
+- Sayfa başlıkları üç sayfadan da kalkar.
+- Dairesel gösterge yerine ekranı alttan dolduran, dalgalı tam ekran su. Layout seviyesinde tek bir arka plan; üç sayfada da bugünkü seviyede durur, sayfa geçişinde yeniden animasyon oynamaz.
+- Seviye: 0 ml'de su görünmez, hedefte ekranın tepesine ulaşır, hedef aşılınca dolu kalır. Yaylı seviye geçişi, yüzeyde iki katmanlı sürekli dalga.
+- Renk: açılış animasyonuyla aynı tonlar (önde accent #3b9eff, arkada daha açık dalga). Hedefe ulaşınca renk değişmez.
+- Açılış animasyonu su sıfıra değil bugünkü seviyeye çekilerek biter.
+- Su Ekle: üstte büyük sayı ve "Kalan X ml", altta menünün üstünde hızlı ekleme kapsülleri. Yazının su altında kalan kısmı beyaza döner.
+- Hedefe ulaşıldığı an sayı kısa ölçek animasyonu yapar, "Kalan" yazısının yerine kalıcı "Hedefe ulaştın" gelir.
+- Hızlı ekleme kapsülleri, alt menü, Geri al / Kaydet / Yenile kapsülleri buzlu cam (yarı saydam beyaz + arka plan bulanıklığı + hafif gölge). Menüde aktif sekme mavi kalır, metin açılma animasyonu korunur.
+- Geçmiş ve Ayarlar: su arkada bugünkü seviyede; kartlar düz beyaz, suyun üstünde yüzer.
+- CLAUDE.md: su arka planı "ekran çerçevesine temas etmez" kuralının tek istisnası.
+- Durum çubuğu rengi (#F5F9FC) değişmez. Yeni paket yok.
