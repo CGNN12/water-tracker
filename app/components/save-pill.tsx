@@ -1,6 +1,8 @@
 import { Check, Save } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { useRef } from "react";
 import { createPortal } from "react-dom";
+import { useSubmerged } from "./water";
 
 const spring = { type: "spring", bounce: 0.3, duration: 0.4 } as const;
 
@@ -13,9 +15,26 @@ export function SavePill({
 	onSave: () => void;
 }) {
 	const saved = state === "saved";
+	// Kapsül yokken de ölçülebilsin diye her zaman duran kap ölçülür.
+	const slot = useRef<HTMLDivElement>(null);
+	const submerged = useSubmerged(slot);
+	// Su altında beyaz kapsül: "Kaydet" mavi, "Kaydedildi" yeşil.
+	const background = submerged
+		? "#ffffff"
+		: saved
+			? "rgb(255 255 255 / 0.62)"
+			: "var(--accent)";
+	const color = saved
+		? "#20a585"
+		: submerged
+			? "var(--accent)"
+			: "var(--accent-foreground)";
 
 	return createPortal(
-		<div className="pointer-events-none fixed inset-x-0 bottom-[calc(max(env(safe-area-inset-bottom),1.25rem)+4.75rem)] z-40 flex justify-center px-5">
+		<div
+			ref={slot}
+			className="pointer-events-none fixed inset-x-0 bottom-[calc(max(env(safe-area-inset-bottom),1.25rem)+4.75rem)] z-40 flex h-12 justify-center px-5"
+		>
 			<AnimatePresence>
 				{state !== "hidden" && (
 					<motion.button
@@ -29,10 +48,8 @@ export function SavePill({
 							opacity: 1,
 							y: 0,
 							scale: 1,
-							backgroundColor: saved
-								? "rgb(255 255 255 / 0.62)"
-								: "var(--accent)",
-							color: saved ? "#20a585" : "var(--accent-foreground)",
+							backgroundColor: background,
+							color,
 						}}
 						exit={{ opacity: 0, y: 10, scale: 0.9 }}
 						transition={spring}
