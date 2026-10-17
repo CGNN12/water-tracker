@@ -9,9 +9,11 @@ import {
 import {
 	createContext,
 	type ReactNode,
+	type RefObject,
 	useContext,
 	useEffect,
 	useRef,
+	useState,
 } from "react";
 import { useToday } from "../data/hooks";
 
@@ -23,9 +25,9 @@ const HALF = CREST / 2;
 export const BODY = CREST - 4;
 
 export const FRONT = "#3b9eff";
-const BACK = "#9fd0ff";
+export const BACK = "#9fd0ff";
 // Arka dalga öndekinden biraz yukarıda durur.
-const BACK_RISE = 9;
+export const BACK_RISE = 9;
 
 // Son satır saydam: tekrarlanan döşemenin alt kenarı üst kenara sızıp çizgi
 // bırakmasın. O satırı gövde katmanı kapatır.
@@ -43,6 +45,7 @@ export const surfaceAt = (level: number) =>
 interface Water {
 	// Bugünkü toplam / hedef, en fazla 1; yüklenene kadar undefined.
 	fraction: number | undefined;
+	level: MotionValue<number>;
 	surface: MotionValue<string>;
 	front: MotionValue<number>;
 	back: MotionValue<number>;
@@ -82,10 +85,36 @@ export function WaterProvider({ children }: { children: ReactNode }) {
 	});
 
 	return (
-		<WaterContext.Provider value={{ fraction, surface, front, back }}>
+		<WaterContext.Provider value={{ fraction, level, surface, front, back }}>
 			{children}
 		</WaterContext.Provider>
 	);
+}
+
+// Elemanın dikey ortası ön dalganın yüzeyinin altında mı.
+export function useSubmerged(ref: RefObject<HTMLElement | null>) {
+	const { level } = useWater();
+	const [submerged, setSubmerged] = useState(false);
+
+	useEffect(() => {
+		const check = () => {
+			const el = ref.current;
+			if (!el) return;
+			const rect = el.getBoundingClientRect();
+			const surface =
+				(1 - level.get()) * (window.innerHeight + CREST + BACK_RISE) - HALF;
+			setSubmerged(rect.top + rect.height / 2 > surface);
+		};
+		check();
+		const unsubscribe = level.on("change", check);
+		window.addEventListener("resize", check);
+		return () => {
+			unsubscribe();
+			window.removeEventListener("resize", check);
+		};
+	}, [ref, level]);
+
+	return submerged;
 }
 
 // Yüzeyi `surface`ta duran, dalgası `phase` kadar kaymış tek su katmanı.

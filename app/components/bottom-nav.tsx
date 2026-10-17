@@ -1,6 +1,8 @@
 import { CalendarDays, Droplet, type LucideIcon, Settings } from "lucide-react";
 import { motion } from "motion/react";
+import { useRef } from "react";
 import { NavLink, useLocation } from "react-router";
+import { useSubmerged } from "./water";
 
 const items: { to: string; label: string; icon: LucideIcon }[] = [
 	{ to: "/", label: "Su Ekle", icon: Droplet },
@@ -26,10 +28,14 @@ const ease = { duration: 0.35, ease: [0.32, 0.72, 0, 1] } as const;
 export function BottomNav() {
 	const { pathname } = useLocation();
 	const activeIndex = items.findIndex((item) => item.to === pathname);
+	// Su menünün arkasındayken tüm ikonlar beyaz; açık zeminde seçili olmayanlar gri.
+	const bar = useRef<HTMLUListElement>(null);
+	const submerged = useSubmerged(bar);
 
 	return (
 		<nav className="fixed inset-x-0 bottom-[max(env(safe-area-inset-bottom),1.25rem)] z-50 flex justify-center px-5">
 			<motion.ul
+				ref={bar}
 				className="relative flex items-center rounded-full glass shadow-overlay"
 				style={{ width: BAR, gap: GAP, padding: PADDING }}
 				initial={{ y: 24, opacity: 0 }}
@@ -61,7 +67,7 @@ export function BottomNav() {
 								end
 								aria-label={label}
 								className={`flex h-12 items-center justify-center overflow-hidden rounded-full transition-colors duration-300 ${
-									isActive ? "text-accent-foreground" : "text-muted"
+									isActive || submerged ? "text-white" : "text-muted"
 								}`}
 							>
 								<motion.span
