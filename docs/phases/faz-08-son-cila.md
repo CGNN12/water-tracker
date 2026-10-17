@@ -1,6 +1,6 @@
 # Faz 8 — Son cila ve cihaz testi
 
-**Durum:** Devam ediyor
+**Durum:** Tamamlandı
 **Branch:** `faz-08-son-cila` (alt fazlar: `faz-08a-odak`, `faz-08b-tam-ekran-su`, `faz-08c-kapsul-metni`, `faz-08e-kaydet-kapsulu`)
 
 ## Amaç
