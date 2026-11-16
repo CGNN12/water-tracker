@@ -5,6 +5,8 @@ import type { Entry } from "../data/db";
 import type { DaySummary } from "../data/hooks";
 import { AnimatedNumber } from "./animated-number";
 import { EntryRow } from "./entry-row";
+import { Button } from "./ui/button";
+import { Card } from "./ui/card";
 
 const LONG_PRESS_MS = 500;
 const MOVE_TOLERANCE = 10;
@@ -125,8 +127,9 @@ export function DayCard({
 			transition={spring}
 		>
 			<div className="pb-4">
-				<motion.div
-					className="rounded-[1.75rem] bg-surface shadow-surface"
+				{/* İç boşluk başlık butonunda: kartın tamamı dokunulabilir kalsın. */}
+				<Card
+					style={{ padding: 0 }}
 					animate={{ scale: menuOpen ? 0.98 : 1 }}
 					transition={spring}
 				>
@@ -143,18 +146,18 @@ export function DayCard({
 						onClick={onClick}
 					>
 						<div className="flex items-center justify-between gap-3">
-							<span className="text-base font-semibold text-foreground first-letter:uppercase">
+							<span className="text-base font-semibold text-on-surface first-letter:uppercase">
 								{dayLabel(day, today)}
 							</span>
 							<div className="flex items-center gap-2">
 								{reached && (
-									<span className="flex items-center gap-1 rounded-full bg-[#20a585]/12 px-2.5 py-1 text-xs font-semibold text-[#20a585]">
+									<span className="flex items-center gap-1 rounded-shape-full bg-tertiary-container px-2.5 py-1 text-xs font-semibold text-on-tertiary-container">
 										<Check className="size-3.5" strokeWidth={3} />
 										Ulaşıldı
 									</span>
 								)}
 								<motion.span
-									className="text-muted"
+									className="text-on-surface-variant"
 									animate={{ rotate: open ? 180 : 0 }}
 									transition={spring}
 								>
@@ -162,16 +165,16 @@ export function DayCard({
 								</motion.span>
 							</div>
 						</div>
-						<p className="mt-2 text-sm text-muted">
+						<p className="mt-2 text-sm text-on-surface-variant">
 							<AnimatedNumber
 								value={total}
-								className="text-xl font-semibold tabular-nums text-foreground"
+								className="text-xl font-semibold tabular-nums text-on-surface"
 							/>{" "}
 							/ {goal.toLocaleString("tr-TR")} ml
 						</p>
-						<div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-secondary">
+						<div className="mt-3 h-2 overflow-hidden rounded-shape-full bg-surface-high">
 							<motion.div
-								className={`h-full rounded-full ${reached ? "bg-[#20a585]" : "bg-accent"}`}
+								className="h-full rounded-shape-full bg-primary"
 								initial={{ width: 0 }}
 								animate={{ width: `${progress * 100}%` }}
 								transition={{ type: "spring", bounce: 0, duration: 0.8 }}
@@ -188,7 +191,7 @@ export function DayCard({
 								exit={{ height: 0, opacity: 0 }}
 								transition={spring}
 							>
-								<ul className="px-4 pb-3">
+								<ul className="px-card-padding pb-3">
 									<AnimatePresence initial={false}>
 										{entries.map((entry) => (
 											<EntryRow
@@ -203,7 +206,7 @@ export function DayCard({
 							</motion.div>
 						)}
 					</AnimatePresence>
-				</motion.div>
+				</Card>
 				<AnimatePresence>
 					{menuOpen && (
 						<DeleteDayButton onDelete={onDeleteDay} onClose={onCloseMenu} />
@@ -247,21 +250,15 @@ function DeleteDayButton({
 			exit={{ height: 0, opacity: 0, overflow: "hidden" }}
 			transition={spring}
 		>
-			<motion.button
+			<Button
 				ref={ref}
-				type="button"
+				variant={armed ? "danger" : "dangerTonal"}
 				layout
-				className="mt-3 mb-1 flex h-11 items-center gap-2 overflow-hidden rounded-full px-5 text-sm font-semibold shadow-surface"
+				className="mt-3 mb-1"
 				initial={{ scale: 0.8, y: -8 }}
-				animate={{
-					scale: 1,
-					y: 0,
-					backgroundColor: armed ? "var(--danger)" : "var(--surface)",
-					color: armed ? "var(--danger-foreground)" : "var(--danger)",
-				}}
+				animate={{ scale: 1, y: 0 }}
 				exit={{ scale: 0.8, y: -8 }}
 				transition={spring}
-				whileTap={{ scale: 0.94 }}
 				onClick={() => {
 					if (armed) onDelete();
 					else {
@@ -286,7 +283,7 @@ function DeleteDayButton({
 						{label}
 					</motion.span>
 				</AnimatePresence>
-			</motion.button>
+			</Button>
 		</motion.div>
 	);
 }

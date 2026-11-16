@@ -3,7 +3,12 @@ import type { ReactNode } from "react";
 import { controlHeights } from "../../motion";
 import { PressLayer, usePress } from "./press";
 
-export type ButtonVariant = "filled" | "tonal" | "container" | "danger";
+export type ButtonVariant =
+	| "filled"
+	| "tonal"
+	| "container"
+	| "danger"
+	| "dangerTonal";
 export type ButtonSize = "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
@@ -11,6 +16,7 @@ const variants: Record<ButtonVariant, string> = {
 	tonal: "bg-secondary-container text-on-secondary-container",
 	container: "bg-primary-container text-on-primary-container",
 	danger: "bg-error text-on-error",
+	dangerTonal: "bg-error-container text-on-error-container",
 };
 
 // Su altı: Kaydet gibi ana eylem beyaz dolu + primary yazı; diğerleri saydam +
@@ -20,6 +26,7 @@ const submergedVariants: Record<ButtonVariant, string> = {
 	tonal: "bg-water-container text-on-water submerged-outline",
 	container: "bg-water-container text-on-water submerged-outline",
 	danger: "bg-water-container text-on-water submerged-outline",
+	dangerTonal: "bg-water-container text-on-water submerged-outline",
 };
 
 const sizes: Record<ButtonSize, string> = {
