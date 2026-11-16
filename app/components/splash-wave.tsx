@@ -105,7 +105,7 @@ export function SplashWave() {
 				className="absolute inset-0 flex items-center justify-center bg-background"
 				style={{ opacity: backdrop }}
 			>
-				<Drop className="text-accent" />
+				<Drop className="text-primary" />
 			</motion.div>
 			<WaveLayer surface={backSurface} phase={back} color={BACK} />
 			<WaveLayer surface={surface} phase={front} color={FRONT}>
@@ -113,7 +113,7 @@ export function SplashWave() {
 					className="absolute inset-x-0 top-0 flex h-dvh items-center justify-center"
 					style={{ y: counterY, opacity: drop }}
 				>
-					<Drop className="text-white" />
+					<Drop className="text-on-water" />
 				</motion.div>
 			</WaveLayer>
 		</motion.div>

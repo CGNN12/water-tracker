@@ -18,6 +18,8 @@ export type SegmentedTabsProps<T extends string> = {
 	label: string;
 	// Alt navigasyondaki gibi: seçili olmayan sekmede yalnızca ikon.
 	iconOnlyInactive?: boolean;
+	// Yüzen grup (alt navigasyon): yüzen kapsül zemini + gölge.
+	floating?: boolean;
 	submerged?: boolean;
 	className?: string;
 };
@@ -29,6 +31,7 @@ export function SegmentedTabs<T extends string>({
 	onChange,
 	label,
 	iconOnlyInactive = false,
+	floating = false,
 	submerged = false,
 	className = "",
 }: SegmentedTabsProps<T>) {
@@ -38,8 +41,12 @@ export function SegmentedTabs<T extends string>({
 		<div
 			role="tablist"
 			aria-label={label}
-			className={`inline-flex items-center gap-1 rounded-shape-full p-1.5 transition-colors duration-300 ${
-				submerged ? "bg-water-container submerged-outline" : "bg-surface-high"
+			className={`inline-flex items-center gap-1 rounded-shape-full p-1.5 transition-[background-color,box-shadow,outline-color] duration-300 ${
+				submerged
+					? "bg-water-container submerged-outline"
+					: floating
+						? "float-surface shadow-elevation-2"
+						: "bg-surface-high"
 			} ${className}`}
 		>
 			{items.map((item) => (

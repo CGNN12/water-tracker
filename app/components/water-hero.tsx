@@ -95,7 +95,7 @@ function HeroText({
 	return (
 		<div className="flex flex-col items-center">
 			<p
-				className={`flex items-baseline gap-1.5 ${wet ? "text-white" : "text-accent"}`}
+				className={`flex items-baseline gap-1.5 ${wet ? "text-on-water" : "text-primary"}`}
 			>
 				<AnimatedNumber
 					value={total}
@@ -108,7 +108,7 @@ function HeroText({
 					{reached ? (
 						<motion.p
 							key="reached"
-							className={`flex items-center gap-2 text-base font-semibold ${wet ? "text-white" : "text-accent"}`}
+							className={`flex items-center gap-2 text-base font-semibold ${wet ? "text-on-water" : "text-primary"}`}
 							initial={{ opacity: 0, y: 10, scale: 0.9 }}
 							animate={{ opacity: 1, y: 0, scale: 1 }}
 							exit={{ opacity: 0, y: -10, scale: 0.9 }}
@@ -120,7 +120,7 @@ function HeroText({
 					) : (
 						<motion.p
 							key="remaining"
-							className={`text-base font-medium ${wet ? "text-white/85" : "text-muted"}`}
+							className={`text-base font-medium ${wet ? "text-on-water/85" : "text-on-surface-variant"}`}
 							initial={{ opacity: 0, y: 10 }}
 							animate={{ opacity: 1, y: 0 }}
 							exit={{ opacity: 0, y: -10 }}

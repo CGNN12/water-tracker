@@ -3,18 +3,20 @@ import { type HTMLMotionProps, motion } from "motion/react";
 import { controlHeights } from "../../motion";
 import { PressLayer, usePress } from "./press";
 
-export type IconButtonVariant = "standard" | "tonal" | "filled";
+export type IconButtonVariant = "standard" | "tonal" | "filled" | "danger";
 
 const variants: Record<IconButtonVariant, string> = {
 	standard: "text-on-surface-variant",
 	tonal: "bg-secondary-container text-on-secondary-container",
 	filled: "bg-primary text-on-primary",
+	danger: "bg-error-container text-on-error-container",
 };
 
 const submergedVariants: Record<IconButtonVariant, string> = {
 	standard: "text-on-water",
 	tonal: "bg-water-container text-on-water submerged-outline",
 	filled: "bg-on-water text-primary",
+	danger: "bg-water-container text-on-water submerged-outline",
 };
 
 export type IconButtonProps = Omit<

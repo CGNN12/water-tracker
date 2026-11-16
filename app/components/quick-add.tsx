@@ -1,6 +1,6 @@
 import { Droplet, type LucideIcon, Plus } from "lucide-react";
-import { motion } from "motion/react";
 import { type ReactNode, useRef } from "react";
+import { Button } from "./ui/button";
 import { useSubmerged } from "./water";
 
 export function QuickAdd({
@@ -21,7 +21,6 @@ export function QuickAdd({
 					index={index}
 					icon={Droplet}
 					iconStroke={2.4}
-					dryText="text-foreground"
 					onClick={() => onAdd(ml)}
 				>
 					{ml} ml
@@ -31,7 +30,6 @@ export function QuickAdd({
 				index={amounts.length}
 				icon={Plus}
 				iconStroke={2.6}
-				dryText="text-accent"
 				onClick={onCustom}
 			>
 				Özel
@@ -45,14 +43,12 @@ function Capsule({
 	index,
 	icon: Icon,
 	iconStroke,
-	dryText,
 	onClick,
 	children,
 }: {
 	index: number;
 	icon: LucideIcon;
 	iconStroke: number;
-	dryText: string;
 	onClick: () => void;
 	children: ReactNode;
 }) {
@@ -60,25 +56,18 @@ function Capsule({
 	const submerged = useSubmerged(ref);
 
 	return (
-		<motion.button
+		<Button
 			ref={ref}
-			type="button"
-			className={`flex h-14 items-center justify-center gap-2 rounded-full px-5 text-base font-semibold transition-[color,background-color,box-shadow,outline-color] duration-300 ${
-				submerged
-					? "bg-transparent text-white outline-[1.5px] outline-white/80 outline-solid -outline-offset-[1.5px]"
-					: `glass shadow-surface ${dryText}`
-			}`}
+			variant="container"
+			size="lg"
+			submerged={submerged}
 			initial={{ opacity: 0, y: 16 }}
 			animate={{ opacity: 1, y: 0 }}
 			transition={{ delay: 0.05 * index, type: "spring", bounce: 0.3 }}
-			whileTap={{ scale: 0.92 }}
 			onClick={onClick}
 		>
-			<Icon
-				className={`size-4 transition-colors duration-300 ${submerged ? "text-white" : "text-accent"}`}
-				strokeWidth={iconStroke}
-			/>
+			<Icon className="size-4" strokeWidth={iconStroke} />
 			{children}
-		</motion.button>
+		</Button>
 	);
 }

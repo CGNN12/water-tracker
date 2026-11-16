@@ -24,8 +24,10 @@ const HALF = CREST / 2;
 // Gövde katmanının döşemedeki başlangıcı: dalga çukurlarının (y=18) altında.
 export const BODY = CREST - 4;
 
-export const FRONT = "#3b9eff";
-export const BACK = "#9fd0ff";
+// Rol token'ları (theme.css). Dalga maskeyle boyandığı için CSS değişkeni
+// doğrudan renk olarak verilebilir.
+export const FRONT = "var(--color-water)";
+export const BACK = "var(--color-water-back)";
 // Arka dalga öndekinden biraz yukarıda durur.
 export const BACK_RISE = 9;
 
@@ -130,11 +132,8 @@ export function WaveLayer({
 	children?: ReactNode;
 }) {
 	const y = useTransform(surface, (s) => `calc(${s} - ${HALF}px)`);
-	// Gövde aynı elemanda ve döşemeyle bindiriyor: arada ek yeri kalmaz.
-	const backgroundPosition = useTransform(
-		phase,
-		(p) => `${-p}px 0, 0 ${BODY}px`,
-	);
+	// Gövde aynı maskede ve döşemeyle bindiriyor: arada ek yeri kalmaz.
+	const maskPosition = useTransform(phase, (p) => `${-p}px 0, 0 ${BODY}px`);
 
 	return (
 		<motion.div
@@ -142,10 +141,11 @@ export function WaveLayer({
 			style={{
 				y,
 				height: `calc(100dvh + ${CREST * 2}px)`,
-				backgroundImage: `${crestImage(color)}, linear-gradient(${color}, ${color})`,
-				backgroundSize: `${WAVE}px ${CREST}px, 100% 100%`,
-				backgroundRepeat: "repeat-x, no-repeat",
-				backgroundPosition,
+				backgroundColor: color,
+				maskImage: `${crestImage("#000")}, linear-gradient(#000, #000)`,
+				maskSize: `${WAVE}px ${CREST}px, 100% 100%`,
+				maskRepeat: "repeat-x, no-repeat",
+				maskPosition,
 			}}
 		>
 			{children && (
