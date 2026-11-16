@@ -2,11 +2,9 @@ import { Check, Save } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRef } from "react";
 import { createPortal } from "react-dom";
-import { controlHeights } from "../motion";
+import { controlHeights, enter } from "../motion";
 import { PressLayer, usePress } from "./ui/press";
 import { useSubmerged } from "./water";
-
-const spring = { type: "spring", bounce: 0.3, duration: 0.4 } as const;
 
 // Navigasyonun hemen üstünde yüzer; kaydedince kısa süre "Kaydedildi" gösterir.
 export function SavePill({
@@ -49,7 +47,7 @@ export function SavePill({
 						initial={{ opacity: 0, y: 16, scale: 0.9 }}
 						animate={{ opacity: 1, y: 0, scale: 1 }}
 						exit={{ opacity: 0, y: 10, scale: 0.9 }}
-						transition={spring}
+						transition={enter}
 						{...tapHandlers}
 						onClick={onSave}
 					>
@@ -62,7 +60,7 @@ export function SavePill({
 								initial={{ y: 18, opacity: 0 }}
 								animate={{ y: 0, opacity: 1 }}
 								exit={{ y: -18, opacity: 0 }}
-								transition={spring}
+								transition={enter}
 							>
 								{saved ? (
 									<Check className="size-4" strokeWidth={3} />

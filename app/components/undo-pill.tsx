@@ -2,6 +2,7 @@ import { Undo2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { enter } from "../motion";
 import { Button } from "./ui/button";
 
 export interface UndoTarget {
@@ -29,7 +30,7 @@ export function UndoPill({
 						initial={{ opacity: 0, y: 16, scale: 0.9 }}
 						animate={{ opacity: 1, y: 0, scale: 1 }}
 						exit={{ opacity: 0, y: 10, scale: 0.9 }}
-						transition={{ type: "spring", bounce: 0.3, duration: 0.4 }}
+						transition={enter}
 					>
 						<span className="pr-2">+{target.amount} ml eklendi</span>
 						<Button onClick={onUndo}>

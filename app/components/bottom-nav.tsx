@@ -2,6 +2,7 @@ import { CalendarDays, Droplet, Settings } from "lucide-react";
 import { motion } from "motion/react";
 import { useRef } from "react";
 import { useLocation, useNavigate } from "react-router";
+import { springs } from "../motion";
 import type { SegmentedTabItem } from "./ui/segmented-tabs";
 import { SegmentedTabs } from "./ui/segmented-tabs";
 import { useSubmerged } from "./water";
@@ -11,9 +12,6 @@ const items: SegmentedTabItem<string>[] = [
 	{ value: "/gecmis", label: "Geçmiş", icon: CalendarDays },
 	{ value: "/ayarlar", label: "Ayarlar", icon: Settings },
 ];
-
-// Tween: hedefi aşmaz, bu yüzden kapsül yaylanmaz.
-const ease = { duration: 0.35, ease: [0.32, 0.72, 0, 1] } as const;
 
 export function BottomNav() {
 	const { pathname } = useLocation();
@@ -28,7 +26,7 @@ export function BottomNav() {
 				ref={bar}
 				initial={{ y: 24, opacity: 0 }}
 				animate={{ y: 0, opacity: 1 }}
-				transition={ease}
+				transition={springs.effectsSlow}
 			>
 				<SegmentedTabs
 					items={items}

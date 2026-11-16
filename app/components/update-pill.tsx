@@ -1,6 +1,7 @@
 import { useRegisterSW } from "virtual:pwa-register/react";
 import { RefreshCw } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { enter } from "../motion";
 import { Button } from "./ui/button";
 
 // Yeni sürüm hazır olunca ekranın üstünde yüzer; yenileyene kadar kalır.
@@ -19,7 +20,7 @@ export function UpdatePill() {
 						initial={{ opacity: 0, y: -16, scale: 0.9 }}
 						animate={{ opacity: 1, y: 0, scale: 1 }}
 						exit={{ opacity: 0, y: -10, scale: 0.9 }}
-						transition={{ type: "spring", bounce: 0.3, duration: 0.4 }}
+						transition={enter}
 					>
 						<span className="pr-2">Yeni sürüm hazır</span>
 						<Button onClick={() => updateServiceWorker(true)}>

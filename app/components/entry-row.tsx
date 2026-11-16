@@ -8,11 +8,11 @@ import {
 } from "motion/react";
 import { useEffect } from "react";
 import type { Entry } from "../data/db";
+import { enter, springs } from "../motion";
 
 // Bu kadar sola kaydırılıp bırakılınca silme onayı açılır.
 const THRESHOLD = 72;
 const REVEAL = 64;
-const snap = { type: "spring", bounce: 0.25, duration: 0.4 } as const;
 
 export const formatTime = (ms: number) =>
 	new Date(ms).toLocaleTimeString("tr-TR", {
@@ -37,13 +37,15 @@ export function EntryRow({
 
 	// Onay kapanınca (vazgeçildiyse) satır yerine döner.
 	useEffect(() => {
-		if (!pending) animate(x, 0, snap);
+		if (!pending) animate(x, 0, springs.spatialDefault);
 	}, [pending, x]);
 
 	// Motion bırakışta kendi animasyonunu başlatır; bizimki bir kare sonra onu ezer.
 	const onDragEnd = (_: unknown, info: PanInfo) => {
 		const remove = info.offset.x < -THRESHOLD;
-		requestAnimationFrame(() => animate(x, remove ? -REVEAL : 0, snap));
+		requestAnimationFrame(() =>
+			animate(x, remove ? -REVEAL : 0, springs.spatialDefault),
+		);
 		if (remove) {
 			navigator.vibrate?.(10);
 			onRequestDelete(entry);
@@ -55,7 +57,7 @@ export function EntryRow({
 			className="overflow-hidden"
 			initial={false}
 			exit={{ height: 0, opacity: 0 }}
-			transition={{ duration: 0.25, ease: "easeOut" }}
+			transition={enter}
 		>
 			<div className="pb-2">
 				<div className="relative overflow-hidden rounded-shape-full">

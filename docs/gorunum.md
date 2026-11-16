@@ -2,7 +2,7 @@
 
 Su'nun bileşenlerini Material 3 diline yaklaştırmak için tasarım belgesi. Kod bu belgedeki rol ve token adlarını kullanır; bileşenlerde hex, px veya elle yazılmış yay değeri olmaz.
 
-Durum: **kararlar tamam**, uygulama bekliyor.
+Durum: **uygulandı.**
 
 ## 1. Renk rolleri
 
@@ -39,11 +39,11 @@ Kısaltma: belgede ve kodda `surface-high` = `surface-container-high`.
 
 ### Palet
 
-**Seçilen: A — Gök.** B ve C karşılaştırma için aşağıda duruyor; önizleme sayfası kalkınca belgeden de çıkarılır.
+**Seçilen: A — Gök.**
 
 Değerler M3 ton paletinin açık şemasına göre seçildi (primary ton 40, container ton 90, surface ton 98…). Uygulama sırasında kontrast (metin için en az 4.5:1) yeniden doğrulanır.
 
-**A — Gök** (kaynak `#3b9eff`, bugünkü renk) — seçildi
+**A — Gök** (kaynak `#3b9eff`)
 
 | Rol | Değer |
 |---|---|
@@ -58,37 +58,7 @@ Değerler M3 ton paletinin açık şemasına göre seçildi (primary ton 40, con
 | error / error-container | `#ba1a1a` / `#ffdad6` |
 | water / water-back | `#3b9eff` / `#9fd0ff` |
 
-**B — Turkuaz** (kaynak `#00a5b5`)
-
-| Rol | Değer |
-|---|---|
-| primary / on-primary | `#006874` / `#ffffff` |
-| primary-container / on- | `#9eefff` / `#001f24` |
-| secondary-container / on- | `#cde7ec` / `#051f23` |
-| tertiary-container / on- | `#d8e2ff` / `#0d1a35` |
-| surface | `#f5fafb` |
-| surface-container | `#e9eff0` |
-| surface-high | `#e3e9ea` |
-| on-surface / on-surface-variant | `#171d1e` / `#3f484a` |
-| error / error-container | `#ba1a1a` / `#ffdad6` |
-| water / water-back | `#22b8c8` / `#9be6ee` |
-
-**C — Derin okyanus** (kaynak `#4a62d6`)
-
-| Rol | Değer |
-|---|---|
-| primary / on-primary | `#3f5aa9` / `#ffffff` |
-| primary-container / on- | `#dce1ff` / `#00164e` |
-| secondary-container / on- | `#dee1f9` / `#161b2c` |
-| tertiary-container / on- | `#c2f0ea` / `#00201d` |
-| surface | `#fbf8ff` |
-| surface-container | `#efedf4` |
-| surface-high | `#e9e7ef` |
-| on-surface / on-surface-variant | `#1b1b21` / `#45464f` |
-| error / error-container | `#ba1a1a` / `#ffdad6` |
-| water / water-back | `#5b7cf0` / `#b6c6ff` |
-
-Hedefe ulaşma yeşili (`#20a585`) üç palette de `tertiary-container` rolüne taşınır; ayrı bir yeşil kalmaz.
+Hedefe ulaşma yeşili (`#20a585`) `tertiary-container` rolüne taşınır; ayrı bir yeşil kalmaz.
 
 ## 2. Şekil
 
@@ -142,6 +112,8 @@ M3 Expressive yayları: **stiffness + damping ratio**. Motion'a `damping = oran 
 - **Spatial** yaylar (konum, boyut, şekil) hafif seker (oran < 1). **Effects** yaylar (renk, opaklık) sekmez (oran 1).
 - **Basma tepkisi:** M3 Expressive'deki gibi yalnızca şekil değişimi (bkz. Şekil) + `state-pressed` katmanı (%10 `on-*` rengi). Ölçek küçülmesi (`whileTap scale`) kalkar.
 - Gösterge sayacı ve su seviyesi kendi yavaş yaylarını korur ama değerleri de bu dosyadan gelir.
+- Yaya çevrilmeyen, süreye bağlı istisnalar (`durations`): açılış dalgası ve hedef kutlaması. Geri al çubuğu geri alma süresine bağlı, doğrusal.
+- Su altı/üstü renk değişimi CSS ile kalır (`transition-colors duration-300`).
 
 ## 7. Dosya düzeni
 
