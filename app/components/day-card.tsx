@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Entry } from "../data/db";
 import type { DaySummary } from "../data/hooks";
+import { enter, springs, staggerDelay } from "../motion";
 import { AnimatedNumber } from "./animated-number";
 import { EntryRow } from "./entry-row";
 import { Button } from "./ui/button";
@@ -10,7 +11,6 @@ import { Card } from "./ui/card";
 
 const LONG_PRESS_MS = 500;
 const MOVE_TOLERANCE = 10;
-const spring = { type: "spring", bounce: 0.25, duration: 0.45 } as const;
 
 function parseDay(key: string) {
 	const [y, m, d] = key.split("-").map(Number);
@@ -120,19 +120,15 @@ export function DayCard({
 				// Silinirken yeniden kayıt gelirse çıkış değerleri geri alınır.
 				height: "auto",
 				scale: 1,
-				transition: { ...spring, delay: Math.min(index, 8) * 0.05 },
+				transition: { ...enter, delay: staggerDelay(index) },
 				transitionEnd: { overflow: "visible" },
 			}}
 			exit={{ opacity: 0, height: 0, scale: 0.95, overflow: "hidden" }}
-			transition={spring}
+			transition={enter}
 		>
 			<div className="pb-4">
 				{/* İç boşluk başlık butonunda: kartın tamamı dokunulabilir kalsın. */}
-				<Card
-					style={{ padding: 0 }}
-					animate={{ scale: menuOpen ? 0.98 : 1 }}
-					transition={spring}
-				>
+				<Card style={{ padding: 0 }}>
 					<button
 						type="button"
 						aria-expanded={open}
@@ -159,7 +155,7 @@ export function DayCard({
 								<motion.span
 									className="text-on-surface-variant"
 									animate={{ rotate: open ? 180 : 0 }}
-									transition={spring}
+									transition={enter}
 								>
 									<ChevronDown className="size-5" strokeWidth={2.2} />
 								</motion.span>
@@ -177,7 +173,7 @@ export function DayCard({
 								className="h-full rounded-shape-full bg-primary"
 								initial={{ width: 0 }}
 								animate={{ width: `${progress * 100}%` }}
-								transition={{ type: "spring", bounce: 0, duration: 0.8 }}
+								transition={springs.spatialSlow}
 							/>
 						</div>
 					</button>
@@ -189,7 +185,7 @@ export function DayCard({
 								initial={{ height: 0, opacity: 0 }}
 								animate={{ height: "auto", opacity: 1 }}
 								exit={{ height: 0, opacity: 0 }}
-								transition={spring}
+								transition={enter}
 							>
 								<ul className="px-card-padding pb-3">
 									<AnimatePresence initial={false}>
@@ -248,7 +244,7 @@ function DeleteDayButton({
 				transitionEnd: { overflow: "visible" },
 			}}
 			exit={{ height: 0, opacity: 0, overflow: "hidden" }}
-			transition={spring}
+			transition={enter}
 		>
 			<Button
 				ref={ref}
@@ -258,7 +254,7 @@ function DeleteDayButton({
 				initial={{ scale: 0.8, y: -8 }}
 				animate={{ scale: 1, y: 0 }}
 				exit={{ scale: 0.8, y: -8 }}
-				transition={spring}
+				transition={enter}
 				onClick={() => {
 					if (armed) onDelete();
 					else {
@@ -278,7 +274,7 @@ function DeleteDayButton({
 						initial={{ y: 18, opacity: 0 }}
 						animate={{ y: 0, opacity: 1 }}
 						exit={{ y: -18, opacity: 0 }}
-						transition={spring}
+						transition={enter}
 					>
 						{label}
 					</motion.span>

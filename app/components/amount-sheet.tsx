@@ -1,6 +1,7 @@
 import { Trash2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { type FormEvent, useEffect, useState } from "react";
+import { enter } from "../motion";
 import { Button } from "./ui/button";
 import { Field } from "./ui/field";
 import { IconButton } from "./ui/icon-button";
@@ -69,7 +70,7 @@ export function AmountSheet({
 						initial={{ height: 0, opacity: 0 }}
 						animate={{ height: "auto", opacity: 1 }}
 						exit={{ height: 0, opacity: 0 }}
-						transition={{ type: "spring", bounce: 0.2, duration: 0.35 }}
+						transition={enter}
 					>
 						<span className="block pt-3">{error}</span>
 					</motion.p>

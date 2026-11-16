@@ -1,5 +1,6 @@
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { durations } from "../motion";
 import {
 	BACK,
 	BACK_RISE,
@@ -13,7 +14,6 @@ import {
 const DROP = "M50 20C50 20 30 44 30 59a20 20 0 0 0 40 0C70 44 50 20 50 20Z";
 // Bugünkü seviye bu süre içinde yüklenmezse su tamamen çekilir.
 const FRACTION_WAIT_MS = 1000;
-const RECEDE_S = 0.9;
 // Solma, çekilmenin bu kısmı geçince başlar ve onunla üst üste biner.
 const FADE_AT = 0.65;
 
@@ -62,30 +62,27 @@ export function SplashWave() {
 		};
 
 		(async () => {
-			await animate(level, 1, { duration: 1.2, ease: [0.45, 0, 0.25, 1] });
+			await animate(level, 1, durations.splash.fill);
 			if (cancelled) return;
 			// Ekran tamamen mavi: arka planı kaldırmak fark edilmez.
 			backdrop.set(0);
-			await animate(drop, 0, { duration: 0.15 });
+			await animate(drop, 0, durations.splash.drop);
 			const target = await waitForFraction();
 			if (cancelled) return;
 			// Yavaşça başlayıp hızlanır, hedefe yaklaşırken yavaşlayarak oturur.
 			const recede =
 				target < 1
-					? animate(level, target, {
-							duration: RECEDE_S,
-							ease: [0.65, 0, 0.35, 1],
-						})
+					? animate(level, target, durations.splash.recede)
 					: Promise.resolve();
 			await new Promise((r) =>
-				setTimeout(r, target < 1 ? RECEDE_S * FADE_AT * 1000 : 0),
+				setTimeout(
+					r,
+					target < 1 ? durations.splash.recede.duration * FADE_AT * 1000 : 0,
+				),
 			);
 			if (cancelled) return;
 			// Altta aynı yerde aynı dalga var: solarken yalnızca içerik belirir.
-			await Promise.all([
-				recede,
-				animate(opacity, 0, { duration: 0.45, ease: "easeInOut" }),
-			]);
+			await Promise.all([recede, animate(opacity, 0, durations.splash.fade)]);
 			if (!cancelled) setDone(true);
 		})();
 		return () => {

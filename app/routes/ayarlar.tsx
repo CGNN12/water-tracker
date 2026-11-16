@@ -12,10 +12,9 @@ import { PressLayer, usePress } from "../components/ui/press";
 import { setDailyGoal, setQuickAmounts } from "../data/actions";
 import { MAX_QUICK_AMOUNTS, MIN_QUICK_AMOUNTS } from "../data/db";
 import { useSettings } from "../data/hooks";
-import { controlHeights } from "../motion";
+import { controlHeights, enter, stagger } from "../motion";
 
 const SAVED_MS = 1500;
-const spring = { type: "spring", bounce: 0.3, duration: 0.45 } as const;
 
 // Hedef ya da bir kapsül; amount null ise yeni kapsül.
 type Editing = { kind: "goal" } | { kind: "amount"; amount: number | null };
@@ -110,7 +109,7 @@ export default function Ayarlar() {
 					<Card
 						initial={{ opacity: 0, y: 16 }}
 						animate={{ opacity: 1, y: 0 }}
-						transition={spring}
+						transition={enter}
 					>
 						<h2 className="text-base font-semibold text-on-surface">
 							Günlük hedef
@@ -124,7 +123,7 @@ export default function Ayarlar() {
 					<Card
 						initial={{ opacity: 0, y: 16 }}
 						animate={{ opacity: 1, y: 0 }}
-						transition={{ ...spring, delay: 0.05 }}
+						transition={{ ...enter, delay: stagger.step }}
 					>
 						<div className="flex items-baseline justify-between">
 							<h2 className="text-base font-semibold text-on-surface">
@@ -144,7 +143,7 @@ export default function Ayarlar() {
 										initial={{ opacity: 0, scale: 0.6 }}
 										animate={{ opacity: 1, scale: 1 }}
 										exit={{ opacity: 0, scale: 0.6 }}
-										transition={spring}
+										transition={enter}
 										onClick={() => open({ kind: "amount", amount: ml })}
 									>
 										<Droplet
@@ -162,7 +161,7 @@ export default function Ayarlar() {
 										initial={{ opacity: 0, scale: 0.6 }}
 										animate={{ opacity: 1, scale: 1 }}
 										exit={{ opacity: 0, scale: 0.6 }}
-										transition={spring}
+										transition={enter}
 										onClick={() => open({ kind: "amount", amount: null })}
 									>
 										<Plus className="size-4" strokeWidth={2.6} />

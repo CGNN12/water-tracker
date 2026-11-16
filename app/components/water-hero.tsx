@@ -7,6 +7,7 @@ import {
 	useTransform,
 } from "motion/react";
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { durations, enter } from "../motion";
 import { AnimatedNumber } from "./animated-number";
 import { BODY, CREST, crestImage, useWater, WAVE } from "./water";
 
@@ -49,7 +50,7 @@ export function WaterHero({ total, goal }: { total: number; goal: number }) {
 			animate(
 				scope.current,
 				{ scale: [1, 1.12, 0.97, 1] },
-				{ duration: 0.7, ease: "easeOut" },
+				durations.celebrate,
 			);
 		}
 		wasReached.current = reached;
@@ -112,7 +113,7 @@ function HeroText({
 							initial={{ opacity: 0, y: 10, scale: 0.9 }}
 							animate={{ opacity: 1, y: 0, scale: 1 }}
 							exit={{ opacity: 0, y: -10, scale: 0.9 }}
-							transition={{ type: "spring", bounce: 0.4 }}
+							transition={enter}
 						>
 							<PartyPopper className="size-4" strokeWidth={2.4} />
 							Hedefe ulaştın
@@ -124,7 +125,7 @@ function HeroText({
 							initial={{ opacity: 0, y: 10 }}
 							animate={{ opacity: 1, y: 0 }}
 							exit={{ opacity: 0, y: -10 }}
-							transition={{ type: "spring", bounce: 0.3 }}
+							transition={enter}
 						>
 							Kalan{" "}
 							<AnimatedNumber

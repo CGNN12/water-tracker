@@ -16,6 +16,7 @@ import {
 	useState,
 } from "react";
 import { useToday } from "../data/hooks";
+import { springs } from "../motion";
 
 // Dalga döşemesi: WAVE genişliğinde bir dalga, ortalama çizgi CREST'in tam ortasında.
 export const WAVE = 160;
@@ -82,7 +83,7 @@ export function WaterProvider({ children }: { children: ReactNode }) {
 	const today = useToday();
 	const fraction = today ? Math.min(today.total / today.goal, 1) : undefined;
 
-	const level = useSpring(0, { stiffness: 45, damping: 14 });
+	const level = useSpring(0, springs.waterLevel);
 	const surface = useTransform(level, surfaceAt);
 	const loaded = useRef(false);
 

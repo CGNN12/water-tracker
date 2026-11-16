@@ -20,8 +20,41 @@ export const springs = {
 	// Renk, opaklık: sekmez
 	effectsFast: spring(3800, 1),
 	effectsDefault: spring(1600, 1),
-	effectsSlow: spring(800, 1), // perde (scrim)
+	effectsSlow: spring(800, 1), // perde (scrim), alt menü girişi
+	// Gösterge sayacı ve su seviyesi: kendi yavaş yayları, sekmez
+	counter: { type: "spring" as const, stiffness: 90, damping: 20, mass: 1 },
+	waterLevel: { type: "spring" as const, stiffness: 45, damping: 14, mass: 1 },
 };
+
+// Giriş/çıkış: konum ve ölçek hafif seker, opaklık sekmez.
+export const enter = {
+	...springs.spatialDefault,
+	opacity: springs.effectsDefault,
+};
+
+// Sayfa geçişi
+export const pageTransition = {
+	...springs.spatialSlow,
+	opacity: springs.effectsDefault,
+};
+
+// Liste sırası gecikmesi (sn) ve gecikmenin büyüdüğü en fazla öğe sayısı
+export const stagger = { step: 0.05, max: 8 };
+export const staggerDelay = (index: number) =>
+	Math.min(index, stagger.max) * stagger.step;
+
+// Süreye bağlı animasyonlar: yaya çevrilmez (sn, cubic-bezier)
+export const durations = {
+	// Açılış dalgası: dolma, damla solması, bugünkü seviyeye çekilme, katman solması
+	splash: {
+		fill: { duration: 1.2, ease: [0.45, 0, 0.25, 1] },
+		drop: { duration: 0.15 },
+		recede: { duration: 0.9, ease: [0.65, 0, 0.35, 1] },
+		fade: { duration: 0.45, ease: "easeInOut" },
+	},
+	// Hedefe ulaşınca göstergenin kıpırtısı (anahtar kareler)
+	celebrate: { duration: 0.7, ease: "easeOut" },
+} as const;
 
 // theme.css şekil ölçeğiyle aynı (px)
 export const shapes = {

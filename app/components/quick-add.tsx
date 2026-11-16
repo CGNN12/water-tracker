@@ -1,5 +1,6 @@
 import { Droplet, type LucideIcon, Plus } from "lucide-react";
 import { type ReactNode, useRef } from "react";
+import { enter, staggerDelay } from "../motion";
 import { Button } from "./ui/button";
 import { useSubmerged } from "./water";
 
@@ -63,7 +64,7 @@ function Capsule({
 			submerged={submerged}
 			initial={{ opacity: 0, y: 16 }}
 			animate={{ opacity: 1, y: 0 }}
-			transition={{ delay: 0.05 * index, type: "spring", bounce: 0.3 }}
+			transition={{ ...enter, delay: staggerDelay(index) }}
 			onClick={onClick}
 		>
 			<Icon className="size-4" strokeWidth={iconStroke} />

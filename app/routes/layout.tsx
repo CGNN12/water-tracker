@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useLocation, useOutlet } from "react-router";
 import { BottomNav } from "../components/bottom-nav";
+import { pageTransition } from "../motion";
 
 export default function Layout() {
 	const location = useLocation();
@@ -15,7 +16,7 @@ export default function Layout() {
 					initial={{ opacity: 0, y: 12 }}
 					animate={{ opacity: 1, y: 0 }}
 					exit={{ opacity: 0, y: -8 }}
-					transition={{ duration: 0.22, ease: "easeOut" }}
+					transition={pageTransition}
 				>
 					{outlet}
 				</motion.main>

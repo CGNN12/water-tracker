@@ -7,6 +7,7 @@ import { formatTime } from "../components/entry-row";
 import { deleteDay, deleteEntry } from "../data/actions";
 import type { Entry } from "../data/db";
 import { useHistory, useTodayKey } from "../data/hooks";
+import { enter } from "../motion";
 
 export function meta() {
 	return [{ title: "Geçmiş · Su" }];
@@ -56,7 +57,7 @@ export default function Gecmis() {
 						className="flex flex-1 flex-col items-center justify-center gap-4 text-on-surface-variant"
 						initial={{ opacity: 0, scale: 0.9 }}
 						animate={{ opacity: 1, scale: 1 }}
-						transition={{ type: "spring", bounce: 0.3 }}
+						transition={enter}
 					>
 						<span className="flex size-20 items-center justify-center rounded-shape-full bg-surface-container">
 							<Droplet className="size-8 text-primary" strokeWidth={2} />
