@@ -53,13 +53,13 @@ export default function Gecmis() {
 			{history &&
 				(history.length === 0 ? (
 					<motion.div
-						className="flex flex-1 flex-col items-center justify-center gap-4 text-muted"
+						className="flex flex-1 flex-col items-center justify-center gap-4 text-on-surface-variant"
 						initial={{ opacity: 0, scale: 0.9 }}
 						animate={{ opacity: 1, scale: 1 }}
 						transition={{ type: "spring", bounce: 0.3 }}
 					>
-						<span className="flex size-20 items-center justify-center rounded-full bg-surface shadow-surface">
-							<Droplet className="size-8 text-accent" strokeWidth={2} />
+						<span className="flex size-20 items-center justify-center rounded-shape-full bg-surface-container">
+							<Droplet className="size-8 text-primary" strokeWidth={2} />
 						</span>
 						<p className="text-base font-medium">Henüz kayıt yok</p>
 					</motion.div>
@@ -96,7 +96,7 @@ export default function Gecmis() {
 				onCancel={cancelDelete}
 			>
 				{shown && (
-					<p className="mt-2 text-center text-sm text-muted tabular-nums">
+					<p className="mt-2 text-center text-sm text-on-surface-variant tabular-nums">
 						{formatTime(shown.createdAt)} ·{" "}
 						{shown.amount.toLocaleString("tr-TR")} ml
 					</p>

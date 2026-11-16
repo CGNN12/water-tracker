@@ -58,21 +58,21 @@ export function EntryRow({
 			transition={{ duration: 0.25, ease: "easeOut" }}
 		>
 			<div className="pb-2">
-				<div className="relative overflow-hidden rounded-full">
+				<div className="relative overflow-hidden rounded-shape-full">
 					<motion.span
 						aria-hidden
-						className="absolute inset-0 rounded-full bg-danger"
+						className="absolute inset-0 rounded-shape-full bg-error"
 						style={{ opacity: backOpacity }}
 					/>
 					<motion.span
 						aria-hidden
-						className="absolute inset-y-0 right-5 flex items-center text-danger-foreground"
+						className="absolute inset-y-0 right-5 flex items-center text-on-error"
 						style={{ opacity: iconOpacity, scale: iconScale }}
 					>
 						<Trash2 className="size-4" strokeWidth={2.4} />
 					</motion.span>
 					<motion.div
-						className="relative flex h-11 items-center justify-between rounded-full bg-surface-secondary px-5 text-sm"
+						className="relative flex h-touch-min items-center justify-between rounded-shape-full bg-surface-high px-5 text-sm"
 						style={{ x, touchAction: "pan-y" }}
 						drag="x"
 						dragDirectionLock
@@ -81,10 +81,10 @@ export function EntryRow({
 						dragMomentum={false}
 						onDragEnd={onDragEnd}
 					>
-						<span className="tabular-nums text-muted">
+						<span className="tabular-nums text-on-surface-variant">
 							{formatTime(entry.createdAt)}
 						</span>
-						<span className="font-semibold tabular-nums text-foreground">
+						<span className="font-semibold tabular-nums text-on-surface">
 							{entry.amount.toLocaleString("tr-TR")} ml
 						</span>
 					</motion.div>

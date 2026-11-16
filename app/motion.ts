@@ -49,8 +49,10 @@ export const statePressedOpacity = 0.1;
 
 // Basılı köşe animasyonu için bileşen yükseklikleri (px).
 // md = touch-min. icon: ikon butonunun görünür dairesi (dokunma alanı touch-min).
+// value: Ayarlar'daki büyük değer alanı (günlük hedef).
 export const controlHeights = {
 	md: 48,
 	lg: 56,
 	icon: 40,
+	value: 64,
 };
