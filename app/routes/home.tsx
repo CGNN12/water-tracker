@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CustomAmountSheet } from "../components/custom-amount-sheet";
+import { AmountSheet } from "../components/amount-sheet";
 import { QuickAdd } from "../components/quick-add";
 import { UndoPill, type UndoTarget } from "../components/undo-pill";
 import { WaterHero } from "../components/water-hero";
@@ -50,10 +50,13 @@ export default function Home() {
 					/>
 				</div>
 			)}
-			<CustomAmountSheet
+			<AmountSheet
 				open={sheetOpen}
+				title="Özel miktar"
+				initial={null}
+				confirmLabel="Ekle"
 				onClose={closeSheet}
-				onAdd={(ml) => {
+				onConfirm={(ml) => {
 					setSheetOpen(false);
 					add(ml);
 				}}
