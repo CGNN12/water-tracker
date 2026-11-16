@@ -14,7 +14,7 @@ export function Layout({ children }: { children: ReactNode }) {
 					name="viewport"
 					content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
 				/>
-				<meta name="theme-color" content="#f5f9fc" />
+				<meta name="theme-color" content="#f8f9ff" />
 				<link rel="manifest" href="/manifest.webmanifest" />
 				<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 				<link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
