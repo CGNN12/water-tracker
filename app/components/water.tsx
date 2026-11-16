@@ -38,11 +38,28 @@ export const crestImage = (color: string) =>
 		`<svg xmlns="http://www.w3.org/2000/svg" width="${WAVE}" height="${CREST}"><path d="M0 ${HALF} Q${WAVE / 4} 0 ${WAVE / 2} ${HALF} T${WAVE} ${HALF} V${CREST - 1} H0 Z" fill="${color}"/></svg>`,
 	)}")`;
 
+// Hedefe ulaşınca yüzey, güvenli alanın bu kadar altında durur: tepede
+// ince bir dalga kalır.
+const FULL_GAP = 24;
+const SAFE_TOP = "env(safe-area-inset-top, 0px)";
+// Seviye 0'da yüzeyin uzaklığı (güvenli alan hariç): iki dalga da gizli.
+const EMPTY = CREST + BACK_RISE - HALF - FULL_GAP;
+
 // Su yüzeyinin (ortalama çizgi) ekranın üstünden uzaklığı: 0'da iki dalga da
-// ekranın altında gizli, 1'de çukurlar bile ekranın üstünde. index.html
+// ekranın altında gizli, 1'de dalga tepede görünür kalır. index.html
 // derleme sırasında üretildiği için window yerine CSS birimleri.
 export const surfaceAt = (level: number) =>
-	`calc(${1 - level} * (100dvh + ${CREST + BACK_RISE}px) - ${HALF}px)`;
+	`calc(${SAFE_TOP} + ${FULL_GAP}px + ${1 - level} * (100dvh + ${EMPTY}px - ${SAFE_TOP}))`;
+
+// env(safe-area-inset-top) değerini px olarak ölçer.
+function measureSafeTop() {
+	const probe = document.createElement("div");
+	probe.style.cssText = `position:fixed;visibility:hidden;padding-top:${SAFE_TOP}`;
+	document.body.appendChild(probe);
+	const value = Number.parseFloat(getComputedStyle(probe).paddingTop) || 0;
+	probe.remove();
+	return value;
+}
 
 interface Water {
 	// Bugünkü toplam / hedef, en fazla 1; yüklenene kadar undefined.
@@ -99,20 +116,28 @@ export function useSubmerged(ref: RefObject<HTMLElement | null>) {
 	const [submerged, setSubmerged] = useState(false);
 
 	useEffect(() => {
+		let safeTop = measureSafeTop();
+		// surfaceAt ile aynı formül, px cinsinden.
 		const check = () => {
 			const el = ref.current;
 			if (!el) return;
 			const rect = el.getBoundingClientRect();
 			const surface =
-				(1 - level.get()) * (window.innerHeight + CREST + BACK_RISE) - HALF;
+				safeTop +
+				FULL_GAP +
+				(1 - level.get()) * (window.innerHeight + EMPTY - safeTop);
 			setSubmerged(rect.top + rect.height / 2 > surface);
+		};
+		const onResize = () => {
+			safeTop = measureSafeTop();
+			check();
 		};
 		check();
 		const unsubscribe = level.on("change", check);
-		window.addEventListener("resize", check);
+		window.addEventListener("resize", onResize);
 		return () => {
 			unsubscribe();
-			window.removeEventListener("resize", check);
+			window.removeEventListener("resize", onResize);
 		};
 	}, [ref, level]);
 
