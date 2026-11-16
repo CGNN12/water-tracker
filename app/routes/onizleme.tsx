@@ -1,7 +1,21 @@
 // Geçici önizleme sayfası (M3 geçişi). Navigasyonda yok; Faz 4'te kalkar.
-import { Droplet, GlassWater, Plus } from "lucide-react";
+import {
+	CalendarDays,
+	Droplet,
+	GlassWater,
+	Plus,
+	Settings,
+	Trash2,
+	Undo2,
+} from "lucide-react";
 import { motion } from "motion/react";
-import { type ReactNode, useRef, useState } from "react";
+import { type FormEvent, type ReactNode, useRef, useState } from "react";
+import { Button } from "../components/ui/button";
+import { Card } from "../components/ui/card";
+import { Field } from "../components/ui/field";
+import { IconButton } from "../components/ui/icon-button";
+import { SegmentedTabs } from "../components/ui/segmented-tabs";
+import { Sheet } from "../components/ui/sheet";
 import {
 	pillRadius,
 	press,
@@ -44,6 +58,8 @@ export default function Onizleme() {
 		<div className="relative z-10 min-h-dvh bg-background text-on-surface">
 			<div className="mx-auto flex max-w-md flex-col gap-8 px-5 pt-[max(env(safe-area-inset-top),1.5rem)] pb-16">
 				<h1 className="text-2xl font-bold">Önizleme</h1>
+
+				<Components />
 
 				<Section title="Renk rolleri">
 					<div className="grid grid-cols-2 gap-2">
@@ -291,5 +307,207 @@ function PressButton({
 			/>
 			{children}
 		</motion.button>
+	);
+}
+
+type Surface = "dry" | "wet";
+
+function Components() {
+	const [surface, setSurface] = useState<Surface>("dry");
+	const [tab, setTab] = useState<"gun" | "hafta" | "ay">("gun");
+	const [nav, setNav] = useState<"ekle" | "gecmis" | "ayarlar">("ekle");
+	const [amountOpen, setAmountOpen] = useState(false);
+	const [confirmOpen, setConfirmOpen] = useState(false);
+	const [amount, setAmount] = useState("");
+	const submerged = surface === "wet";
+
+	const submit = (e: FormEvent) => {
+		e.preventDefault();
+		setAmountOpen(false);
+	};
+
+	return (
+		<>
+			<Section title="Bileşenler — zemin">
+				<SegmentedTabs
+					label="Zemin"
+					items={[
+						{ value: "dry", label: "Su üstü" },
+						{ value: "wet", label: "Su altı" },
+					]}
+					value={surface}
+					onChange={setSurface}
+					className="w-full"
+				/>
+			</Section>
+
+			<div
+				className={`flex flex-col gap-8 rounded-shape-xl p-card-padding transition-colors duration-300 ${
+					submerged ? "bg-water" : "bg-surface-container"
+				}`}
+			>
+				<Section title="Button">
+					<div className="flex flex-wrap gap-3">
+						<Button submerged={submerged}>Kaydet</Button>
+						<Button variant="tonal" submerged={submerged}>
+							Vazgeç
+						</Button>
+						<Button variant="danger" submerged={submerged}>
+							<Trash2 className="size-4" strokeWidth={2.4} />
+							Sil
+						</Button>
+						<Button disabled submerged={submerged}>
+							Pasif
+						</Button>
+					</div>
+					<div className="mt-3 flex flex-wrap gap-3">
+						<Button variant="container" size="lg" submerged={submerged}>
+							<Droplet className="size-4" strokeWidth={2.4} />
+							330 ml
+						</Button>
+						<Button size="lg" submerged={submerged}>
+							<Plus className="size-4" strokeWidth={2.6} />
+							Özel
+						</Button>
+					</div>
+				</Section>
+
+				<Section title="IconButton">
+					<div className="flex gap-2">
+						<IconButton icon={Undo2} label="Geri al" submerged={submerged} />
+						<IconButton
+							icon={Trash2}
+							label="Sil"
+							variant="tonal"
+							submerged={submerged}
+						/>
+						<IconButton
+							icon={Plus}
+							label="Ekle"
+							variant="filled"
+							submerged={submerged}
+						/>
+					</div>
+				</Section>
+
+				<Section title="Field">
+					<Field
+						inputMode="numeric"
+						placeholder="0"
+						aria-label="Miktar (ml)"
+						suffix="ml"
+						value={amount}
+						onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))}
+						submerged={submerged}
+					/>
+				</Section>
+
+				<Section title="SegmentedTabs">
+					<div className="flex flex-col items-center gap-3">
+						<SegmentedTabs
+							label="Aralık"
+							items={[
+								{ value: "gun", label: "Gün" },
+								{ value: "hafta", label: "Hafta" },
+								{ value: "ay", label: "Ay" },
+							]}
+							value={tab}
+							onChange={setTab}
+							submerged={submerged}
+							className="w-full"
+						/>
+						<SegmentedTabs
+							label="Navigasyon"
+							iconOnlyInactive
+							items={[
+								{ value: "ekle", label: "Su Ekle", icon: Droplet },
+								{ value: "gecmis", label: "Geçmiş", icon: CalendarDays },
+								{ value: "ayarlar", label: "Ayarlar", icon: Settings },
+							]}
+							value={nav}
+							onChange={setNav}
+							submerged={submerged}
+							className={submerged ? "" : "shadow-elevation-2"}
+						/>
+					</div>
+				</Section>
+			</div>
+
+			<Section title="Card">
+				<Card>
+					<p className="font-semibold">Bugün</p>
+					<p className="mt-1 text-sm text-on-surface-variant">
+						1.250 / 2.000 ml
+					</p>
+					<div className="mt-3 rounded-card-inner-shape bg-surface-high p-4 text-sm">
+						İç öğe — card-inner-shape
+					</div>
+				</Card>
+			</Section>
+
+			<Section title="Sheet">
+				<div className="flex flex-wrap gap-3">
+					<Button variant="tonal" onClick={() => setAmountOpen(true)}>
+						Özel miktar
+					</Button>
+					<Button variant="danger" onClick={() => setConfirmOpen(true)}>
+						Silme onayı
+					</Button>
+				</div>
+			</Section>
+
+			<Sheet
+				open={amountOpen}
+				onClose={() => setAmountOpen(false)}
+				title="Özel miktar"
+				onSubmit={submit}
+			>
+				<Field
+					inputMode="numeric"
+					placeholder="0"
+					aria-label="Miktar (ml)"
+					suffix="ml"
+					value={amount}
+					onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))}
+					containerClassName="mt-5"
+				/>
+				<div className="mt-5 flex gap-3">
+					<Button
+						variant="tonal"
+						className="flex-1"
+						onClick={() => setAmountOpen(false)}
+					>
+						Vazgeç
+					</Button>
+					<Button type="submit" className="flex-1" disabled={!amount}>
+						Ekle
+					</Button>
+				</div>
+			</Sheet>
+
+			<Sheet
+				open={confirmOpen}
+				onClose={() => setConfirmOpen(false)}
+				title="Kayıt silinsin mi?"
+				role="alertdialog"
+			>
+				<div className="mt-6 flex gap-3">
+					<Button
+						variant="tonal"
+						className="flex-1"
+						onClick={() => setConfirmOpen(false)}
+					>
+						Vazgeç
+					</Button>
+					<Button
+						variant="danger"
+						className="flex-1"
+						onClick={() => setConfirmOpen(false)}
+					>
+						Sil
+					</Button>
+				</div>
+			</Sheet>
+		</>
 	);
 }
