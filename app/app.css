@@ -1,43 +1,17 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
-/* Su teması: tek açık tema, gök mavisi */
+@import "./theme.css";
+
 @layer base {
 	:root {
 		color-scheme: light;
-
-		--background: #f5f9fc;
-		--foreground: #0f2a3d;
-		--muted: #6b8396;
-
-		--surface: #ffffff;
-		--surface-secondary: #eaf3fa;
-		--surface-tertiary: #dfedf8;
-		--overlay: #ffffff;
-
-		--default: #e8f1f8;
-		--default-foreground: var(--foreground);
-
-		--accent: #3b9eff;
-		--accent-foreground: #ffffff;
-		--focus: var(--accent);
-
-		--danger: #f2546b;
-		--danger-foreground: #ffffff;
 
 		--border: #dce8f2;
 		--separator: #e6eff6;
 
 		--radius: 0.875rem;
 		--field-radius: 9999px;
-
-		/* Yüzen kapsül gölgesi: geniş, düşük opaklıklı, hafif mavi */
-		--surface-shadow:
-			0 10px 30px -12px rgb(59 158 255 / 0.25),
-			0 2px 8px -2px rgb(15 42 61 / 0.06);
-		--overlay-shadow:
-			0 16px 40px -12px rgb(59 158 255 / 0.3),
-			0 4px 12px -4px rgb(15 42 61 / 0.08);
 	}
 
 	html,

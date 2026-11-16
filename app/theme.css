@@ -1,0 +1,97 @@
+/* Su teması — Material 3, Palet A (Gök). Ayrıntı: docs/gorunum.md
+   Bileşenler yalnızca bu dosyadaki rol ve token adlarını kullanır. */
+
+/* Tailwind utility'leri: bg-primary, text-on-surface, rounded-shape-xl,
+   min-h-touch-min, p-card-padding, shadow-elevation-2 …
+   Not: M3 `surface` (sayfa zemini) HeroUI'nin `bg-surface` adıyla çakıştığı
+   için şimdilik `--background` (bg-background) üzerinden kullanılır;
+   `bg-surface` = surface-container (kart). */
+@theme static {
+	--color-primary: #0061a4;
+	--color-on-primary: #ffffff;
+	--color-primary-container: #d1e4ff;
+	--color-on-primary-container: #001d36;
+	--color-secondary-container: #d7e3f8;
+	--color-on-secondary-container: #101c2b;
+	--color-tertiary-container: #c8f0e3;
+	--color-on-tertiary-container: #002019;
+	--color-surface-container: #eceef4;
+	--color-surface-high: #e6e8ee;
+	--color-surface-container-high: var(--color-surface-high);
+	--color-on-surface: #191c20;
+	--color-on-surface-variant: #42474e;
+	--color-error: #ba1a1a;
+	--color-on-error: #ffffff;
+	--color-error-container: #ffdad6;
+	--color-on-error-container: #410002;
+
+	/* Projeye özel: su */
+	--color-water: #3b9eff;
+	--color-water-back: #9fd0ff;
+	--color-on-water: #ffffff;
+	--color-water-container: transparent;
+	--color-water-outline: rgb(255 255 255 / 0.8);
+
+	/* Şekil */
+	--radius-shape-xs: 4px;
+	--radius-shape-sm: 8px;
+	--radius-shape-md: 12px;
+	--radius-shape-lg: 16px;
+	--radius-shape-xl: 28px;
+	--radius-shape-full: 9999px;
+	/* Kart iç yarıçapı = shape-xl − card-padding */
+	--radius-card-inner-shape: 12px;
+
+	/* Boyut */
+	--spacing-touch-min: 48px;
+	--spacing-card-padding: 16px;
+
+	/* Gölge: yalnızca yüzen parçalar */
+	--shadow-elevation-2:
+		0 10px 30px -12px rgb(59 158 255 / 0.25),
+		0 2px 8px -2px rgb(15 42 61 / 0.06);
+	--shadow-elevation-3:
+		0 16px 40px -12px rgb(59 158 255 / 0.3),
+		0 4px 12px -4px rgb(15 42 61 / 0.08);
+}
+
+@layer base {
+	:root {
+		/* M3 surface: sayfa zemini */
+		--surface-page: #f8f9ff;
+
+		/* 4px ızgara. Tailwind'in sayısal ölçeğiyle aynı: space-4 = p-4 = 16px */
+		--space-1: 4px;
+		--space-2: 8px;
+		--space-3: 12px;
+		--space-4: 16px;
+		--space-5: 20px;
+		--space-6: 24px;
+		--space-8: 32px;
+		--space-10: 40px;
+		--space-12: 48px;
+
+		/* HeroUI değişkenleri → M3 rolleri */
+		--background: var(--surface-page);
+		--foreground: var(--color-on-surface);
+		--muted: var(--color-on-surface-variant);
+
+		--surface: var(--color-surface-container);
+		--surface-secondary: var(--color-surface-high);
+		--surface-tertiary: var(--color-surface-high);
+		--overlay: var(--color-surface-container);
+
+		--default: var(--color-secondary-container);
+		--default-foreground: var(--color-on-secondary-container);
+
+		--accent: var(--color-primary);
+		--accent-foreground: var(--color-on-primary);
+		--focus: var(--color-primary);
+
+		--danger: var(--color-error);
+		--danger-foreground: var(--color-on-error);
+
+		--surface-shadow: var(--shadow-elevation-2);
+		--overlay-shadow: var(--shadow-elevation-3);
+	}
+}
