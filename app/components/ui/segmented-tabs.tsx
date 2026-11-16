@@ -45,7 +45,7 @@ export function SegmentedTabs<T extends string>({
 				submerged
 					? "bg-water-container submerged-outline"
 					: floating
-						? "float-surface shadow-elevation-2"
+						? "bg-surface-high shadow-elevation-2"
 						: "bg-surface-high"
 			} ${className}`}
 		>

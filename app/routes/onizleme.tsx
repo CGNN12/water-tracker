@@ -9,25 +9,13 @@ import {
 	Undo2,
 } from "lucide-react";
 import { motion } from "motion/react";
-import {
-	type FormEvent,
-	type ReactNode,
-	useEffect,
-	useRef,
-	useState,
-} from "react";
-import { Link } from "react-router";
+import { type FormEvent, type ReactNode, useRef, useState } from "react";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
 import { Field } from "../components/ui/field";
 import { IconButton } from "../components/ui/icon-button";
 import { SegmentedTabs } from "../components/ui/segmented-tabs";
 import { Sheet } from "../components/ui/sheet";
-import {
-	applyFloatSurface,
-	type FloatSurface,
-	readFloatSurface,
-} from "../float-surface";
 import {
 	pillRadius,
 	press,
@@ -70,8 +58,6 @@ export default function Onizleme() {
 		<div className="relative z-10 min-h-dvh bg-background text-on-surface">
 			<div className="mx-auto flex max-w-md flex-col gap-8 px-5 pt-[max(env(safe-area-inset-top),1.5rem)] pb-16">
 				<h1 className="text-2xl font-bold">Önizleme</h1>
-
-				<FloatSurfacePicker />
 
 				<Components />
 
@@ -180,45 +166,6 @@ export default function Onizleme() {
 				</Section>
 			</div>
 		</div>
-	);
-}
-
-// Geçici: yüzen kapsül zemini denemesi. Seçim uygulamadaki alt navigasyon,
-// geri al ve güncelleme kapsülüne de uygulanır (cihazda saklanır).
-function FloatSurfacePicker() {
-	const [value, setValue] = useState<FloatSurface>("glass");
-	useEffect(() => setValue(readFloatSurface()), []);
-
-	return (
-		<Section title="Yüzen kapsül zemini (deneme)">
-			<div className="flex flex-col items-center gap-4">
-				<SegmentedTabs
-					label="Yüzen kapsül zemini"
-					items={[
-						{ value: "glass", label: "Buzlu cam" },
-						{ value: "tonal", label: "Opak tonal" },
-					]}
-					value={value}
-					onChange={(next) => {
-						setValue(next);
-						applyFloatSurface(next);
-					}}
-					className="w-full"
-				/>
-				<div className="flex w-full justify-center rounded-shape-xl bg-[linear-gradient(var(--background),var(--color-water-back))] p-6">
-					<div className="float-surface flex items-center gap-1 rounded-shape-full py-1 pr-1 pl-5 text-sm font-medium text-on-surface shadow-elevation-2">
-						<span className="pr-2">+200 ml eklendi</span>
-						<Button>
-							<Undo2 className="size-4" strokeWidth={2.4} />
-							Geri al
-						</Button>
-					</div>
-				</div>
-				<Link to="/" className="text-sm font-semibold text-primary">
-					Uygulamada dene
-				</Link>
-			</div>
-		</Section>
 	);
 }
 

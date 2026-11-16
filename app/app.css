@@ -35,19 +35,3 @@
 		outline-offset: -1px;
 	}
 }
-
-/* Yüzen kapsül zemini (alt navigasyon, geri al, güncelleme). Geçici: önizleme
-   sayfasındaki seçiciyle buzlu cam / opak tonal denenir; karar verilince
-   kazanan kalır, seçici ve bu ikilik kalkar. */
-@layer utilities {
-	.float-surface {
-		background-color: rgb(255 255 255 / 0.62);
-		-webkit-backdrop-filter: blur(18px) saturate(160%);
-		backdrop-filter: blur(18px) saturate(160%);
-	}
-	:root[data-float="tonal"] .float-surface {
-		background-color: var(--color-surface-high);
-		-webkit-backdrop-filter: none;
-		backdrop-filter: none;
-	}
-}

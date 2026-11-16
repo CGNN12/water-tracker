@@ -15,7 +15,7 @@ export function UpdatePill() {
 			<AnimatePresence>
 				{needRefresh && (
 					<motion.div
-						className="pointer-events-auto flex items-center gap-1 rounded-shape-full float-surface py-1 pr-1 pl-5 text-sm font-medium text-on-surface shadow-elevation-2"
+						className="pointer-events-auto flex items-center gap-1 rounded-shape-full bg-surface-high py-1 pr-1 pl-5 text-sm font-medium text-on-surface shadow-elevation-2"
 						initial={{ opacity: 0, y: -16, scale: 0.9 }}
 						animate={{ opacity: 1, y: 0, scale: 1 }}
 						exit={{ opacity: 0, y: -10, scale: 0.9 }}

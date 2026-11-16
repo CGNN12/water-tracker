@@ -1,10 +1,9 @@
-import { type ReactNode, useEffect } from "react";
+import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import "./app.css";
 import { SplashWave } from "./components/splash-wave";
 import { UpdatePill } from "./components/update-pill";
 import { WaterBackground, WaterProvider } from "./components/water";
-import { applyFloatSurface, readFloatSurface } from "./float-surface";
 
 export function Layout({ children }: { children: ReactNode }) {
 	return (
@@ -32,8 +31,6 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-	useEffect(() => applyFloatSurface(readFloatSurface()), []);
-
 	return (
 		<WaterProvider>
 			<WaterBackground />
