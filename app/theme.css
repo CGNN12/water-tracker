@@ -95,3 +95,10 @@
 		--overlay-shadow: var(--shadow-elevation-3);
 	}
 }
+
+/* Su altı kapsülü: 1.5px beyaz kenar çizgisi (kenarlık yok kuralına istisna).
+   Ayrıntı: docs/gorunum.md → Derinlik */
+@utility submerged-outline {
+	outline: 1.5px solid var(--color-water-outline);
+	outline-offset: -1.5px;
+}

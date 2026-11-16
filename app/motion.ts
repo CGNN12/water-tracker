@@ -46,3 +46,11 @@ export const pillRadius = (height: number) => height / 2;
 
 // Basılı durum katmanı: üstündeki `on-*` renginin %10'u
 export const statePressedOpacity = 0.1;
+
+// Basılı köşe animasyonu için bileşen yükseklikleri (px).
+// md = touch-min. icon: ikon butonunun görünür dairesi (dokunma alanı touch-min).
+export const controlHeights = {
+	md: 48,
+	lg: 56,
+	icon: 40,
+};
